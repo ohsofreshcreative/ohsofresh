@@ -12,6 +12,10 @@
   gtag('config', 'G-SQ174R43RG');
 </script>
 
+<script async src="https://analytics.sayprimer.com/primerAnalytics.js?clientId=1148de87-7df9-42bd-9df6-6d9fe032ec39"></script>
+
+<script async src="https://cdn.wholayer.com/t.js" data-site="site_nuh7yWPjJYXK"></script>
+
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	@php(do_action('get_header'))
