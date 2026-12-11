@@ -1519,6 +1519,11 @@
           "color": "rgb(var(--s-200))"
         },
         {
+          "name": "Secondary (400)",
+          "slug": "secondary-400",
+          "color": "rgb(var(--s-400))"
+        },
+        {
           "name": "Secondary (500)",
           "slug": "secondary-500",
           "color": "rgb(var(--s-500))"
@@ -1529,9 +1534,19 @@
           "color": "rgb(var(--third))"
         },
         {
+          "name": "Third (400)",
+          "slug": "third-400",
+          "color": "rgb(var(--t-400))"
+        },
+        {
           "name": "Fourth",
           "slug": "fourth",
           "color": "rgb(var(--fourth))"
+        },
+        {
+          "name": "Fourth (400)",
+          "slug": "fourth-400",
+          "color": "rgb(var(--fo-400))"
         },
         {
           "name": "Action",

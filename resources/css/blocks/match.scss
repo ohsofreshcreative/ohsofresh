@@ -1,0 +1,72 @@
+.b-match {
+  .__accent {
+    color: var(--color-primary);
+  }
+
+  .__opt {
+    color: rgb(255 255 255 / 0.5);
+    cursor: pointer;
+    transition: color 0.25s ease;
+
+    &:hover {
+      color: rgb(255 255 255 / 0.8);
+    }
+
+    &:focus-visible {
+      outline: 2px solid #fff;
+      outline-offset: 4px;
+    }
+
+    &.is-active {
+      color: #fff;
+    }
+  }
+
+  .__arrow {
+    opacity: 0;
+    translate: -6px 0;
+    transition: opacity 0.2s ease, translate 0.2s ease;
+  }
+
+  .__opt.is-active .__arrow {
+    opacity: 1;
+    translate: 0 0;
+  }
+
+  .__stage {
+    background: var(--bg-dark);
+    border: 1px solid rgb(255 255 255 / 0.06);
+    box-shadow: 0 25px 35px rgb(5 11 25 / 0.35);
+  }
+
+  &.section-dark .__stage {
+    background: var(--bg);
+  }
+
+  .__card {
+    animation: b-match-fade 0.35s ease;
+  }
+
+  .__txt > :last-child,
+  .__intro > :last-child {
+    margin-bottom: 0;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .__card {
+      animation: none;
+    }
+  }
+}
+
+@keyframes b-match-fade {
+  from {
+    opacity: 0;
+    translate: 0 8px;
+  }
+
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}

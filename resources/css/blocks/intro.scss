@@ -1,0 +1,39 @@
+.b-intro {
+  /* ten sam układ gradientów co w bloku banner */
+  .__overlay {
+    background:
+      linear-gradient(0deg, rgb(21 25 35 / 1) 0%, rgb(21 25 35 / 0) 55%),
+      linear-gradient(90deg, rgb(var(--t-dark) / 1) 0%, rgb(var(--t-dark) / 0.85) 40%, rgb(var(--t-dark) / 0.2) 100%);
+  }
+
+  .__accent {
+    color: var(--color-primary);
+  }
+
+  /* pionowy separator między statystykami */
+  .__stat::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 1px;
+    background: linear-gradient(180deg, var(--color-primary) 0%, var(--color-secondary) 60%, transparent 100%);
+    opacity: 0.7;
+    display: none;
+  }
+
+  .__stat:nth-child(even)::before {
+    display: block;
+  }
+
+  @media (min-width: 1024px) {
+    .__stat + .__stat::before {
+      display: block;
+    }
+  }
+
+  .__txt > :last-child {
+    margin-bottom: 0;
+  }
+}

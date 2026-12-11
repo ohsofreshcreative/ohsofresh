@@ -28,6 +28,8 @@ document.addEventListener('DOMContentLoaded', () => {
   if (document.querySelector('.b-jobs')) import('./blocks/jobs');
   if (document.querySelector('.b-proces')) import('./blocks/proces');
   if (document.querySelector('.b-scope')) import('./blocks/scope');
+  if (document.querySelector('.b-stages')) import('./blocks/stages');
+  if (document.querySelector('.b-match')) import('./blocks/match');
 
   document.querySelectorAll('.single-post .__article').forEach((article, index) => {
     article.querySelectorAll('details.osf-faq-item').forEach((item) => {

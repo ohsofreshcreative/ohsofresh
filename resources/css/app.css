@@ -252,6 +252,13 @@
 @import '../css/blocks/case.scss';
 @import '../css/blocks/reach.scss';
 @import '../css/blocks/connect.scss';
+@import '../css/blocks/compare.scss';
+@import '../css/blocks/ticker.scss';
+@import '../css/blocks/intro.scss';
+@import '../css/blocks/pillars.scss';
+@import '../css/blocks/stages.scss';
+@import '../css/blocks/match.scss';
+@import '../css/blocks/booking.scss';
 /*-- NOT USED ---*/
 @import '../css/blocks/about.scss';
 @import '../css/blocks/content.scss';

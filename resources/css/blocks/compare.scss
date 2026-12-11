@@ -1,0 +1,45 @@
+.b-compare {
+  .__row {
+    background: var(--bg);
+    border: 1px solid rgb(255 255 255 / 0.06);
+    box-shadow: 0 25px 35px rgb(5 11 25 / 0.35);
+    transition: border-color 0.3s ease, translate 0.3s ease;
+
+    &:hover {
+      translate: 0 -3px;
+      border-color: rgb(244 158 0 / 0.35);
+    }
+  }
+
+  &:not(.section-dark) .__row {
+    background: var(--bg-dark);
+  }
+
+  .__mark--minus {
+    color: var(--color-secondary-400);
+    background: color-mix(in srgb, var(--color-secondary) 14%, transparent);
+  }
+
+  .__mark--plus {
+    color: var(--color-emerald-400);
+    background: color-mix(in srgb, var(--color-emerald-400) 14%, transparent);
+  }
+
+  /* delikatny separator między stanem „przed” i „po” */
+  @media (min-width: 768px) {
+    .__cell--plus::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      width: 1px;
+      background: linear-gradient(180deg, transparent 0%, rgb(255 255 255 / 0.12) 50%, transparent 100%);
+    }
+  }
+
+  .__txt > :last-child,
+  .__intro > :last-child {
+    margin-bottom: 0;
+  }
+}

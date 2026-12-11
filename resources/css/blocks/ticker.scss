@@ -1,0 +1,30 @@
+.b-ticker {
+  .__band {
+    /* miękkie wygaszenie przy krawędziach ekranu */
+    mask-image: linear-gradient(90deg, transparent 0%, #000 8%, #000 92%, transparent 100%);
+  }
+
+  .__track {
+    animation: b-ticker-scroll 60s linear infinite;
+  }
+
+  .__band:hover .__track {
+    animation-play-state: paused;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .__track {
+      animation: none;
+    }
+  }
+}
+
+@keyframes b-ticker-scroll {
+  from {
+    translate: 0 0;
+  }
+
+  to {
+    translate: -50% 0;
+  }
+}

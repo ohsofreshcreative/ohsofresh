@@ -1,10 +1,12 @@
 @php
-$itemCount = count($r_numbers ?? []);
-$gridClass = 'grid-cols-1'; // Default for mobile
-
-if ($itemCount > 1) {
-$gridClass .= ' md:grid-cols-' . min($itemCount, 5); // Handles 2, 3, 4, 5 items
-}
+// Pełne nazwy klas (nie sklejane), żeby Tailwind je wykrył przy buildzie.
+$gridClass = match (min(count($r_numbers ?? []), 5)) {
+	1 => 'grid-cols-1',
+	2 => 'grid-cols-1 sm:grid-cols-2',
+	3 => 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-3',
+	5 => 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-5',
+	default => 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-4',
+};
 @endphp
 
 <!--- numbers -->
@@ -20,17 +22,18 @@ $gridClass .= ' md:grid-cols-' . min($itemCount, 5); // Handles 2, 3, 4, 5 items
 
 	<div class="__wrapper c-main">
 		@if (!empty($header))
-		<h2 data-gsap-element="header" class="">{{ $header }}</h2>
+		<h2 data-gsap-element="header" class="text-h2">{{ $header }}</h2>
 		@endif
+
 		@if (!empty($r_numbers))
-		<div class="grid {{ $gridClass }} gap-8 mt-14">
+		<div class="grid {{ $gridClass }} gap-6 mt-14">
 			@foreach ($r_numbers as $item)
-			<div data-gsap-element="card" class="__card relative bg-white radius p-6">
+			<div data-gsap-element="stagger" class="__card relative isolate overflow-hidden radius border border-white/10 bg-background-dark p-8 lg:p-10">
 				@if (!empty($item['title']))
-				<p class="text-h2">{{ $item['title'] }}</p>
+				<p class="__value font-header font-semibold text-h2">{{ $item['title'] }}</p>
 				@endif
 				@if (!empty($item['txt']))
-				<p class="">{{ $item['txt'] }}</p>
+				<p class="__txt mt-6">{{ $item['txt'] }}</p>
 				@endif
 			</div>
 			@endforeach

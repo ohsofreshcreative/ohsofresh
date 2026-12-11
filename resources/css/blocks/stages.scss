@@ -1,0 +1,115 @@
+.b-stages {
+  .__accent {
+    color: var(--color-primary);
+  }
+
+  /* linia przez środki kółek */
+  .__line {
+    z-index: 1;
+    top: 31px;
+    right: calc(100% / var(--stages-count, 3) / 2);
+    left: calc(100% / var(--stages-count, 3) / 2);
+    height: 1px;
+    background: rgb(255 255 255 / 0.15);
+  }
+
+  .__nav.grid-cols-2 {
+    --stages-count: 2;
+  }
+
+  .__nav.grid-cols-4 {
+    --stages-count: 4;
+  }
+
+  .__tab {
+    cursor: pointer;
+
+    &:focus-visible {
+      outline: none;
+
+      .__dot {
+        outline: 2px solid #fff;
+        outline-offset: 4px;
+      }
+    }
+
+    &:hover .__dot {
+      scale: 1.06;
+    }
+  }
+
+  /* kolor „wycięcia” wokół kółek = tło sekcji */
+  --ring: var(--bg);
+
+  &.section-dark {
+    --ring: var(--bg-dark);
+  }
+
+  /* nieaktywne: przygaszone kółko z obrysem, aktywne: białe z ciemną cyfrą */
+  .__dot {
+    background: var(--ring);
+    border: 1px solid rgb(255 255 255 / 0.2);
+    box-shadow: 0 0 0 6px var(--ring);
+    color: rgb(255 255 255 / 0.6);
+    transition: scale 0.3s ease, background-color 0.3s ease, color 0.3s ease;
+  }
+
+  .__tab.is-active .__dot {
+    scale: 1.1;
+    background: #fff;
+    border-color: #fff;
+    color: var(--bg);
+  }
+
+  .__tab:not(.is-active) .__name {
+    opacity: 0.5;
+  }
+
+  .__panel {
+    background: var(--bg-dark);
+    border: 1px solid rgb(255 255 255 / 0.06);
+    box-shadow: 0 25px 35px rgb(5 11 25 / 0.35);
+    animation: b-stages-fade 0.35s ease;
+  }
+
+  &.section-dark .__panel {
+    background: var(--bg);
+  }
+
+  .__bar {
+    background: rgb(255 255 255 / 0.12);
+
+    &.is-filled {
+      background: rgb(255 255 255 / 0.7);
+    }
+  }
+
+  .__dest-overlay {
+    background:
+      linear-gradient(90deg, rgb(var(--t-dark) / 0.95) 0%, rgb(var(--t-dark) / 0.75) 50%, rgb(var(--t-dark) / 0.35) 100%),
+      linear-gradient(0deg, rgb(16 19 27 / 0.6) 0%, rgb(16 19 27 / 0) 60%);
+  }
+
+  .__txt > :last-child,
+  .__intro > :last-child {
+    margin-bottom: 0;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .__panel {
+      animation: none;
+    }
+  }
+}
+
+@keyframes b-stages-fade {
+  from {
+    opacity: 0;
+    translate: 0 8px;
+  }
+
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}

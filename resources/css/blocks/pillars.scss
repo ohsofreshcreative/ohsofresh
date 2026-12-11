@@ -1,0 +1,56 @@
+.b-pillars {
+  .__accent {
+    color: var(--color-primary);
+  }
+
+  .__card {
+    --tone: var(--color-primary);
+
+    background: var(--bg-dark);
+    border: 1px solid rgb(255 255 255 / 0.08);
+    box-shadow: 0 25px 35px rgb(5 11 25 / 0.35);
+    transition: translate 0.4s ease, border-color 0.4s ease;
+
+    &:hover {
+      translate: 0 -4px;
+      border-color: color-mix(in srgb, var(--tone) 50%, transparent);
+    }
+  }
+
+  &.is-blockers .__card {
+    --tone: var(--color-secondary);
+  }
+
+  .__icon--cross {
+    color: var(--color-secondary-400);
+  }
+
+  &.section-dark .__card {
+    background: var(--bg);
+  }
+
+  .__icon {
+    background: color-mix(in srgb, var(--tone) 12%, transparent);
+    border: 1px solid color-mix(in srgb, var(--tone) 40%, transparent);
+  }
+
+  .__txt > :last-child,
+  .__intro > :last-child {
+    margin-bottom: 0;
+  }
+
+  /* przesunięte karty jak w bloku wartości na stronie głównej */
+  @media (min-width: 640px) {
+    .__cards {
+      padding-bottom: 50px;
+    }
+
+    .__card:nth-child(even) {
+      translate: 0 50px;
+
+      &:hover {
+        translate: 0 46px;
+      }
+    }
+  }
+}
