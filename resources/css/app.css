@@ -259,6 +259,7 @@
 @import '../css/blocks/stages.scss';
 @import '../css/blocks/match.scss';
 @import '../css/blocks/booking.scss';
+@import '../css/blocks/timeline.scss';
 /*-- NOT USED ---*/
 @import '../css/blocks/about.scss';
 @import '../css/blocks/content.scss';

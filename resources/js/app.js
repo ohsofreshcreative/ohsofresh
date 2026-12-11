@@ -30,6 +30,10 @@ document.addEventListener('DOMContentLoaded', () => {
   if (document.querySelector('.b-scope')) import('./blocks/scope');
   if (document.querySelector('.b-stages')) import('./blocks/stages');
   if (document.querySelector('.b-match')) import('./blocks/match');
+  if (document.querySelector('.b-timeline')) import('./blocks/timeline');
+  if (document.querySelector('.b-compare')) import('./blocks/compare');
+  if (document.querySelector('.b-content.is-showcase')) import('./blocks/content');
+  if (document.querySelector('[data-pillars-grid]')) import('./blocks/pillars');
 
   document.querySelectorAll('.single-post .__article').forEach((article, index) => {
     article.querySelectorAll('details.osf-faq-item').forEach((item) => {

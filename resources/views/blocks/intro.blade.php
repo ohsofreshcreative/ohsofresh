@@ -30,7 +30,7 @@ $statsGrid = match (count($r_intro ?? [])) {
       @endif
 
       @if (!empty($g_intro['header']))
-        <h1 data-gsap-element="header" class="text-h1 mt-2 text-white">
+        <h1 data-gsap-element="header" class="text-h2 mt-2 text-white">
           {{ $g_intro['header'] }}
           @if (!empty($g_intro['header_accent']))
             <span class="__accent block">{{ $g_intro['header_accent'] }}</span>

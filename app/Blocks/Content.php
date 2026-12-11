@@ -63,6 +63,13 @@ public $supports = [
 			->addText('section_class', [
 				'label' => 'Dodatkowe klasy CSS',
 			])
+			->addTrueFalse('showcase', [
+				'label' => 'Wersja efektowna',
+				'instructions' => 'Zdjęcie z poświatą reaguje na kursor, a słowa nagłówka zapalają się po kolei.',
+				'ui' => 1,
+				'ui_on_text' => 'Tak',
+				'ui_off_text' => 'Nie',
+			])
 			->addTrueFalse('bgshape', [
 				'label' => 'Kształt w tle',
 				'ui' => 1,
@@ -125,6 +132,7 @@ public $supports = [
 			'section_id' => get_field('section_id'),
 			'section_class' => get_field('section_class'),
 
+			'showcase' => (bool) get_field('showcase'),
 			'bgshape' => (bool) get_field('bgshape'),
 			'flip' => (bool) get_field('flip'),
 			'wide' => (bool) get_field('wide'),
@@ -141,6 +149,7 @@ public $supports = [
 			'nomt' => '!mt-0',
 			'gap' => 'wider-gap',
 			'nolist' => 'no-list',
+			'showcase' => 'is-showcase',
 		]);
 
 		return $fields;

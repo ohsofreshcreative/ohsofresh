@@ -1,0 +1,128 @@
+.b-timeline {
+  --surface: var(--bg-dark);
+  --ring: var(--bg);
+
+  &.section-dark {
+    --surface: var(--bg);
+    --ring: var(--bg-dark);
+  }
+
+  /* strony kart odwraca widok, globalny flex nie jest tu potrzebny */
+  &.order-flip {
+    display: block;
+  }
+
+  /* oś zanika przy dolnej krawędzi ostatniej karty */
+  .__line {
+    background: rgb(255 255 255 / 0.15);
+    mask-image: linear-gradient(180deg, #000 calc(100% - 80px), transparent 100%);
+  }
+
+  .__fill {
+    /* clip zamiast skalowania, żeby kolory gradientu zostały przy swoich krokach */
+    clip-path: inset(0 0 calc((1 - var(--progress, 0)) * 100%) 0);
+  }
+
+  .__item {
+    --tone: var(--brand-yellow);
+    --tone-text: #fff;
+
+    &.is-yellow {
+      --tone-text: var(--bg-dark);
+    }
+
+    &.is-orange {
+      --tone: var(--brand-orange);
+    }
+
+    &.is-jasmine {
+      --tone: var(--brand-jasmine);
+    }
+
+    &.is-purple {
+      --tone: var(--brand-purple);
+    }
+
+    &.is-dark-purple {
+      --tone: var(--brand-dark-purple);
+    }
+
+    &.is-blue {
+      --tone: var(--brand-second);
+    }
+  }
+
+  .__icon {
+    background: color-mix(in srgb, var(--tone) 30%, transparent);
+    border: 1px solid color-mix(in srgb, var(--tone) 70%, transparent);
+  }
+
+  .__dot {
+    background: var(--ring);
+    border: 1px solid rgb(255 255 255 / 0.2);
+    box-shadow: 0 0 0 6px var(--ring);
+    color: rgb(255 255 255 / 0.6);
+    transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+  }
+
+  .__card {
+    background: radial-gradient(circle at 0 0, color-mix(in srgb, var(--tone) 22%, transparent) 0%, transparent 60%), var(--surface);
+    border: 1px solid rgb(255 255 255 / 0.06);
+    box-shadow: 0 25px 35px rgb(5 11 25 / 0.35);
+    transition: border-color 0.3s ease;
+
+    &:hover {
+      border-color: color-mix(in srgb, var(--tone) 60%, transparent);
+    }
+
+    /* łącznik między kółkiem a kartą */
+    &::before {
+      content: '';
+      position: absolute;
+      top: 46px;
+      right: 100%;
+      width: 24px;
+      height: 2px;
+      background: rgb(255 255 255 / 0.15);
+      transition: background-color 0.3s ease;
+    }
+  }
+
+  .__item.is-active {
+    .__dot {
+      background: var(--tone);
+      border-color: var(--tone);
+      color: var(--tone-text);
+    }
+
+    .__card::before {
+      background: var(--tone);
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .__card::before {
+      right: auto;
+      left: 100%;
+      width: 40px;
+    }
+
+    .__card--right::before {
+      right: 100%;
+      left: auto;
+    }
+  }
+
+  .__txt > :last-child,
+  .__intro > :last-child {
+    margin-bottom: 0;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .__dot,
+    .__card,
+    .__card::before {
+      transition: none;
+    }
+  }
+}

@@ -15,7 +15,7 @@
     "src": "editor.deps.json"
   },
   "resources/css/app.css": {
-    "file": "assets/app-BbVCXBEn.css",
+    "file": "assets/app-C3Z1hWmr.css",
     "name": "app",
     "names": [
       "app.css"
@@ -31,7 +31,7 @@
     ]
   },
   "resources/css/editor.css": {
-    "file": "assets/editor-Dg03dgU5.css",
+    "file": "assets/editor-BLM5cBA1.css",
     "name": "editor",
     "names": [
       "editor.css"
@@ -67,7 +67,7 @@
     "src": "resources/images/pointer.svg"
   },
   "resources/js/app.js": {
-    "file": "assets/app-BEZy7pPt.js",
+    "file": "assets/app-DSSQpsWV.js",
     "name": "app",
     "src": "resources/js/app.js",
     "isEntry": true,
@@ -80,13 +80,29 @@
       "resources/js/blocks/proces.js",
       "resources/js/blocks/scope.js",
       "resources/js/blocks/stages.js",
-      "resources/js/blocks/match.js"
+      "resources/js/blocks/match.js",
+      "resources/js/blocks/timeline.js",
+      "resources/js/blocks/compare.js",
+      "resources/js/blocks/content.js",
+      "resources/js/blocks/pillars.js"
     ]
   },
   "resources/js/blocks/catalogues.js": {
     "file": "assets/catalogues-BZO8FkbB.js",
     "name": "catalogues",
     "src": "resources/js/blocks/catalogues.js",
+    "isDynamicEntry": true
+  },
+  "resources/js/blocks/compare.js": {
+    "file": "assets/compare-CVf3ulRf.js",
+    "name": "compare",
+    "src": "resources/js/blocks/compare.js",
+    "isDynamicEntry": true
+  },
+  "resources/js/blocks/content.js": {
+    "file": "assets/content-DUbRt-gK.js",
+    "name": "content",
+    "src": "resources/js/blocks/content.js",
     "isDynamicEntry": true
   },
   "resources/js/blocks/jobs.js": {
@@ -99,6 +115,12 @@
     "file": "assets/match-DwoERL2V.js",
     "name": "match",
     "src": "resources/js/blocks/match.js",
+    "isDynamicEntry": true
+  },
+  "resources/js/blocks/pillars.js": {
+    "file": "assets/pillars-BIoGZ9os.js",
+    "name": "pillars",
+    "src": "resources/js/blocks/pillars.js",
     "isDynamicEntry": true
   },
   "resources/js/blocks/proces.js": {
@@ -141,6 +163,12 @@
     "file": "assets/tabs-BF9ztFTR.js",
     "name": "tabs",
     "src": "resources/js/blocks/tabs.js",
+    "isDynamicEntry": true
+  },
+  "resources/js/blocks/timeline.js": {
+    "file": "assets/timeline-CBEFolOw.js",
+    "name": "timeline",
+    "src": "resources/js/blocks/timeline.js",
     "isDynamicEntry": true
   },
   "resources/js/editor.js": {

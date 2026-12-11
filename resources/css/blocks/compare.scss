@@ -1,40 +1,81 @@
 .b-compare {
-  .__row {
-    background: var(--bg);
-    border: 1px solid rgb(255 255 255 / 0.06);
-    box-shadow: 0 25px 35px rgb(5 11 25 / 0.35);
-    transition: border-color 0.3s ease, translate 0.3s ease;
+  --surface: var(--bg-dark);
+  --plus: var(--color-emerald-400);
 
-    &:hover {
-      translate: 0 -3px;
-      border-color: rgb(244 158 0 / 0.35);
+  &.section-dark {
+    --surface: var(--bg);
+  }
+
+  .__panel {
+    background: var(--surface);
+    border: 1px solid color-mix(in srgb, var(--plus) 24%, transparent);
+
+    /* --glow (0–1) ustawia compare.js w trakcie przewijania, bez JS poświata jest pełna */
+    &::before,
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      transition: opacity 0.4s ease-out, scale 0.4s ease-out;
+    }
+
+    /* odcień wewnątrz panelu */
+    &::before {
+      background: linear-gradient(180deg, color-mix(in srgb, var(--plus) 18%, transparent) 0%, color-mix(in srgb, var(--plus) 3%, transparent) 320px);
+      opacity: calc(0.25 + 0.75 * var(--glow, 1));
+    }
+
+    /* poświata za panelem */
+    &::after {
+      z-index: -1;
+      background: var(--plus);
+      filter: blur(50px);
+      opacity: calc(0.02 + 0.16 * var(--glow, 1));
+      scale: calc(0.88 + 0.18 * var(--glow, 1));
     }
   }
 
-  &:not(.section-dark) .__row {
-    background: var(--bg-dark);
+  .__head--minus,
+  .__cell--minus {
+    .__mark {
+      color: var(--color-secondary-400);
+    }
   }
 
-  .__mark--minus {
-    color: var(--color-secondary-400);
-    background: color-mix(in srgb, var(--color-secondary) 14%, transparent);
+  .__head--plus,
+  .__cell--plus {
+    .__mark {
+      color: var(--plus);
+    }
   }
 
-  .__mark--plus {
-    color: var(--color-emerald-400);
-    background: color-mix(in srgb, var(--color-emerald-400) 14%, transparent);
+  .__cell--plus {
+    transition: background-color 0.3s ease;
   }
 
-  /* delikatny separator między stanem „przed” i „po” */
+  .__num {
+    transition: color 0.3s ease;
+  }
+
+  .__row:hover .__num {
+    color: var(--color-primary);
+  }
+
   @media (min-width: 768px) {
-    .__cell--plus::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      bottom: 0;
-      left: 0;
-      width: 1px;
-      background: linear-gradient(180deg, transparent 0%, rgb(255 255 255 / 0.12) 50%, transparent 100%);
+    .__row:hover .__cell--plus {
+      background: color-mix(in srgb, var(--plus) 5%, transparent);
+    }
+  }
+
+  /* na mobile każdy wiersz jest osobną kartą */
+  @media (max-width: 767.98px) {
+    .__row {
+      background: var(--surface);
+      border: 1px solid rgb(255 255 255 / 0.06);
+      border-radius: var(--radius);
+      box-shadow: 0 25px 35px rgb(5 11 25 / 0.35);
     }
   }
 

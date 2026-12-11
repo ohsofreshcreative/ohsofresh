@@ -37,7 +37,7 @@
       <div class="js-match mt-14 grid grid-cols-1 items-start gap-10 lg:grid-cols-2 lg:gap-16">
         <div data-gsap-element="card">
           @if (!empty($g_match['question']))
-            <div class="mb-4 text-sm text-white/50">{{ $g_match['question'] }}</div>
+            <div class="text-h6 mb-6 font-header font-semibold text-white">{{ $g_match['question'] }}</div>
           @endif
 
           <div class="border-t border-white/10" role="tablist" aria-orientation="vertical" aria-label="{{ $g_match['question'] ?? 'Twoja sytuacja' }}">
@@ -50,7 +50,7 @@
                 aria-selected="{{ $loop->first ? 'true' : 'false' }}"
                 aria-controls="{{ $matchUid }}-panel-{{ $loop->index }}"
                 tabindex="{{ $loop->first ? '0' : '-1' }}">
-                <span class="w-6 shrink-0 text-sm text-white/40">{{ str_pad($loop->iteration, 2, '0', STR_PAD_LEFT) }}</span>
+                <span class="__num w-6 shrink-0 text-sm">{{ str_pad($loop->iteration, 2, '0', STR_PAD_LEFT) }}</span>
                 <span class="__quote flex-1 font-header text-lg font-semibold">„{{ $item['header'] }}”</span>
                 <svg class="__arrow size-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
               </button>
@@ -68,7 +68,7 @@
               tabindex="0"
               @if (!$loop->first) hidden @endif>
               @if (!empty($g_match['match_label']))
-                <div class="text-sm text-white/50">{{ $g_match['match_label'] }}</div>
+                <div class="text-sm font-semibold text-primary">{{ $g_match['match_label'] }}</div>
               @endif
 
               @if (!empty($item['title']))
@@ -82,7 +82,7 @@
               @if (!empty($item['keep']))
                 <div class="m-btn border-t border-white/10 pt-6">
                   @if (!empty($g_match['keep_label']))
-                    <div class="text-sm text-white/50">{{ $g_match['keep_label'] }}</div>
+                    <div class="text-sm font-semibold text-primary">{{ $g_match['keep_label'] }}</div>
                   @endif
                   <div class="__txt mt-1 font-semibold text-white">{!! $item['keep'] !!}</div>
                 </div>

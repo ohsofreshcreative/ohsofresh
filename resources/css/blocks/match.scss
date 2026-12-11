@@ -1,15 +1,17 @@
 .b-match {
   .__accent {
     color: var(--color-primary);
+    /* globalna reguła `span` ustawia 400 */
+    font-weight: inherit;
   }
 
   .__opt {
-    color: rgb(255 255 255 / 0.5);
+    color: rgb(255 255 255 / 0.65);
     cursor: pointer;
-    transition: color 0.25s ease;
+    transition: color 0.25s ease, border-color 0.25s ease;
 
     &:hover {
-      color: rgb(255 255 255 / 0.8);
+      color: rgb(255 255 255 / 0.9);
     }
 
     &:focus-visible {
@@ -19,6 +21,12 @@
 
     &.is-active {
       color: #fff;
+      border-color: color-mix(in srgb, var(--color-primary) 60%, transparent);
+
+      .__num,
+      .__arrow {
+        color: var(--color-primary);
+      }
     }
   }
 
@@ -33,14 +41,18 @@
     translate: 0 0;
   }
 
+  /* delikatny glow w prawym górnym rogu kafelka */
   .__stage {
-    background: var(--bg-dark);
+    --surface: var(--bg-dark);
+    --glow: color-mix(in srgb, var(--brand-jasmine) 55%, var(--brand-orange));
+
+    background: radial-gradient(ellipse 80% 70% at 100% 0%, color-mix(in srgb, var(--glow) 20%, transparent) 0%, transparent 100%), var(--surface);
     border: 1px solid rgb(255 255 255 / 0.06);
     box-shadow: 0 25px 35px rgb(5 11 25 / 0.35);
   }
 
   &.section-dark .__stage {
-    background: var(--bg);
+    --surface: var(--bg);
   }
 
   .__card {

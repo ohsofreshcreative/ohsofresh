@@ -100,7 +100,7 @@ class Pillars extends Block
 			])
 			->addTrueFalse('blockers', [
 				'label' => 'Bariery',
-				'instructions' => 'Karty dostają czerwone krzyżyki zamiast ikon.',
+				'instructions' => 'Karty w czerwonej tonacji. Karta bez ikony dostaje krzyżyk.',
 				'ui' => 1,
 				'ui_on_text' => 'Tak',
 				'ui_off_text' => 'Nie',

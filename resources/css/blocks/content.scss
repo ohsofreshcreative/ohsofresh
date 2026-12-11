@@ -75,3 +75,94 @@
 		}
 	}
 }
+
+/*--- WERSJA EFEKTOWNA ---*/
+
+/* --reveal (0–1), --tilt-* i klasy is-ready / is-visible ustawia content.js; bez JS widać stan końcowy */
+.b-content.is-showcase {
+	--brand-gradient: linear-gradient(90deg, var(--brand-yellow), var(--brand-orange), var(--brand-jasmine), var(--brand-purple), var(--brand-second), var(--brand-purple), var(--brand-jasmine), var(--brand-orange), var(--brand-yellow));
+
+	.__halo,
+	.__frame {
+		background: var(--brand-gradient) 0 0 / 300% 100%;
+		animation: b-content-gradient 14s linear infinite;
+	}
+
+	/* zdjęcie miękko się wyłania, poświata dochodzi chwilę po nim */
+	.__scene {
+		transition: opacity 1.4s ease-out, translate 1.4s cubic-bezier(0.22, 1, 0.36, 1);
+	}
+
+	.__scene.is-ready:not(.is-visible) {
+		opacity: 0;
+		translate: 0 32px;
+
+		.__halo {
+			opacity: 0;
+		}
+
+		.__img img {
+			scale: 1.08;
+		}
+	}
+
+	.__halo {
+		z-index: -1;
+		border-radius: var(--radius-img);
+		filter: blur(60px);
+		opacity: 0.4;
+		transition: opacity 2s ease-out 0.4s;
+	}
+
+	/* zdjęcie lekko wychyla się za kursorem */
+	.__frame {
+		transform:
+			perspective(1200px)
+			rotateX(var(--tilt-x, 0deg))
+			rotateY(var(--tilt-y, 0deg));
+		transition: transform 0.3s ease-out;
+	}
+
+	.__img img {
+		transition: scale 2s cubic-bezier(0.22, 1, 0.36, 1);
+	}
+
+	/* odblask podążający za kursorem */
+	.__shine {
+		background: radial-gradient(circle at var(--shine-x, 50%) var(--shine-y, 50%), rgb(255 255 255 / 0.22) 0%, transparent 45%);
+		opacity: 0;
+		transition: opacity 0.4s ease;
+	}
+
+	.__scene:hover .__shine {
+		opacity: 1;
+	}
+
+	/* słowa nagłówka zapalają się po kolei */
+	.__word {
+		/* globalna reguła `span` ustawia 400 */
+		font-weight: inherit;
+		opacity: clamp(0.18, calc((var(--words) + 1) * var(--reveal, 2) - var(--i)), 1);
+		transition: opacity 0.3s ease-out;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.__scene,
+		.__halo,
+		.__frame,
+		.__img img {
+			animation: none;
+			transition: none;
+		}
+	}
+}
+
+@keyframes b-content-gradient {
+	from {
+		background-position: 0% 0;
+	}
+
+	to {
+		background-position: 150% 0;
+	}
+}
