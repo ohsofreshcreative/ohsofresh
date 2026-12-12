@@ -144,13 +144,19 @@ class Timeline extends Block
 			'gap' => 'wider-gap',
 		]);
 
-		// linia przechodzi przez kolory kolejnych kroków; gradient wymaga co najmniej dwóch
-		$colors = array_map(
-			fn ($item) => ($item['color'] ?? '') === 'blue' ? 'var(--brand-second)' : 'var(--brand-' . (($item['color'] ?? '') ?: 'yellow') . ')',
-			$fields['r_timeline']
-		);
-		$fields['lineColors'] = implode(', ', count($colors) === 1 ? [$colors[0], $colors[0]] : $colors);
+		$fields['lineColors'] = self::lineColors($fields['r_timeline']);
 
 		return $fields;
+	}
+
+	// linia przechodzi przez kolory kolejnych kroków; gradient wymaga co najmniej dwóch
+	public static function lineColors(array $items): string
+	{
+		$colors = array_map(
+			fn ($item) => ($item['color'] ?? '') === 'blue' ? 'var(--brand-second)' : 'var(--brand-' . (($item['color'] ?? '') ?: 'yellow') . ')',
+			$items
+		);
+
+		return implode(', ', count($colors) === 1 ? [$colors[0], $colors[0]] : $colors);
 	}
 }

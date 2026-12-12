@@ -15,7 +15,7 @@
     "src": "editor.deps.json"
   },
   "resources/css/app.css": {
-    "file": "assets/app-C3Z1hWmr.css",
+    "file": "assets/app-DDLpbEZc.css",
     "name": "app",
     "names": [
       "app.css"
@@ -31,7 +31,7 @@
     ]
   },
   "resources/css/editor.css": {
-    "file": "assets/editor-BLM5cBA1.css",
+    "file": "assets/editor-CsKM0XIh.css",
     "name": "editor",
     "names": [
       "editor.css"
@@ -67,7 +67,7 @@
     "src": "resources/images/pointer.svg"
   },
   "resources/js/app.js": {
-    "file": "assets/app-DSSQpsWV.js",
+    "file": "assets/app-3XBu2btW.js",
     "name": "app",
     "src": "resources/js/app.js",
     "isEntry": true,
@@ -77,7 +77,6 @@
       "resources/js/blocks/slider.js",
       "resources/js/blocks/catalogues.js",
       "resources/js/blocks/jobs.js",
-      "resources/js/blocks/proces.js",
       "resources/js/blocks/scope.js",
       "resources/js/blocks/stages.js",
       "resources/js/blocks/match.js",
@@ -118,15 +117,9 @@
     "isDynamicEntry": true
   },
   "resources/js/blocks/pillars.js": {
-    "file": "assets/pillars-BIoGZ9os.js",
+    "file": "assets/pillars-CRG9e1ni.js",
     "name": "pillars",
     "src": "resources/js/blocks/pillars.js",
-    "isDynamicEntry": true
-  },
-  "resources/js/blocks/proces.js": {
-    "file": "assets/proces-5IQjrjYh.js",
-    "name": "proces",
-    "src": "resources/js/blocks/proces.js",
     "isDynamicEntry": true
   },
   "resources/js/blocks/reviews.js": {
@@ -154,7 +147,7 @@
     ]
   },
   "resources/js/blocks/stages.js": {
-    "file": "assets/stages-BvKNKl3l.js",
+    "file": "assets/stages-dEog3c_g.js",
     "name": "stages",
     "src": "resources/js/blocks/stages.js",
     "isDynamicEntry": true

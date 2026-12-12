@@ -5,6 +5,10 @@ $navGrid = match ($stagesTotal) {
   4 => 'grid-cols-4',
   default => 'grid-cols-3',
 };
+// kolory marki kolejnych etapów; linia przechodzi przez te same kolory
+$stageTones = ['yellow', 'jasmine', 'second', 'purple'];
+$stageTone = fn ($index) => $stageTones[$index % count($stageTones)];
+$lineColors = implode(', ', array_map(fn ($index) => "var(--brand-{$stageTone($index)})", range(0, max(1, $stagesTotal - 1))));
 @endphp
 
 <!--- stages -->
@@ -45,13 +49,15 @@ $navGrid = match ($stagesTotal) {
 
       <div class="js-stages mt-14">
         <div data-gsap-element="card" class="__nav relative grid {{ $navGrid }}" role="tablist" aria-label="Etapy współpracy">
-          <div class="__line absolute" aria-hidden="true"></div>
+          <div class="__line absolute" aria-hidden="true">
+            <div class="__line-fill h-full w-full" style="background-image: linear-gradient(90deg, {{ $lineColors }})"></div>
+          </div>
 
           @foreach ($r_stages as $item)
             <button
               type="button"
               id="{{ $stagesUid }}-tab-{{ $loop->index }}"
-              @class(['__tab relative z-10 flex flex-col items-center px-2 text-center', 'is-active' => $loop->first])
+              @class(['is-' . $stageTone($loop->index), '__tab relative z-10 flex flex-col items-center px-2 text-center', 'is-active' => $loop->first])
               role="tab"
               aria-selected="{{ $loop->first ? 'true' : 'false' }}"
               aria-controls="{{ $stagesUid }}-panel-{{ $loop->index }}"
@@ -71,6 +77,7 @@ $navGrid = match ($stagesTotal) {
           <div
             id="{{ $stagesUid }}-panel-{{ $loop->index }}"
             @class([
+              'is-' . $stageTone($loop->index),
               '__panel mt-10 grid grid-cols-1 items-center gap-10 radius-img p-6 sm:p-10 lg:gap-16 lg:p-12',
               'lg:grid-cols-2' => !empty($item['image']),
             ])
@@ -79,7 +86,7 @@ $navGrid = match ($stagesTotal) {
             tabindex="0"
             @if (!$loop->first) hidden @endif>
             @if (!empty($item['image']))
-              <x-picture :image="$item['image']" figureClass="__img m-0 overflow-hidden radius-img" class="aspect-[4/3] w-full object-cover" />
+              <x-picture :image="$item['image']" figureClass="__img relative m-0 overflow-hidden radius-img" class="aspect-[4/3] w-full object-cover" />
             @endif
 
             <div class="__content">
@@ -97,7 +104,7 @@ $navGrid = match ($stagesTotal) {
 
               @if (!empty($item['keep']))
                 <div class="__keep m-btn border-t border-white/10 pt-6">
-                  <div class="text-sm text-white/50">Co dostajesz</div>
+                  <div class="text-sm text-primary">Co dostajesz</div>
                   <div class="__txt mt-1 font-semibold text-white">{!! $item['keep'] !!}</div>
                 </div>
               @endif

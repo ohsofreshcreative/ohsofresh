@@ -15,10 +15,13 @@ document.querySelectorAll('.b-stages .js-stages').forEach((root) => {
       const isActive = i === active;
 
       tab.classList.toggle('is-active', isActive);
+      tab.classList.toggle('is-done', i < active);
       tab.setAttribute('aria-selected', String(isActive));
       tab.tabIndex = isActive ? 0 : -1;
       panels[i].hidden = !isActive;
     });
+
+    root.style.setProperty('--step', tabs.length > 1 ? active / (tabs.length - 1) : 0);
 
     if (focus) tabs[active].focus();
   };

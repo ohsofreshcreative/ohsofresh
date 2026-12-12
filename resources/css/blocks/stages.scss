@@ -1,6 +1,31 @@
 .b-stages {
   .__accent {
     color: var(--color-primary);
+    /* globalna reguła `span` ustawia 400 */
+    font-weight: inherit;
+  }
+
+  /* kolor etapu: wspólny dla kółka i panelu */
+  .__tab,
+  .__panel {
+    --tone: var(--brand-yellow);
+    --tone-text: #fff;
+
+    &.is-yellow {
+      --tone-text: var(--bg-dark);
+    }
+
+    &.is-jasmine {
+      --tone: var(--brand-jasmine);
+    }
+
+    &.is-second {
+      --tone: var(--brand-second);
+    }
+
+    &.is-purple {
+      --tone: var(--brand-purple);
+    }
   }
 
   /* linia przez środki kółek */
@@ -9,8 +34,14 @@
     top: 31px;
     right: calc(100% / var(--stages-count, 3) / 2);
     left: calc(100% / var(--stages-count, 3) / 2);
-    height: 1px;
-    background: rgb(255 255 255 / 0.15);
+    height: 2px;
+    background: rgb(255 255 255 / 0.12);
+  }
+
+  /* --step (0–1) ustawia stages.js; clip trzyma kolory gradientu przy swoich etapach */
+  .__line-fill {
+    clip-path: inset(0 calc((1 - var(--step, 0)) * 100%) 0 0);
+    transition: clip-path 0.6s cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   .__nav.grid-cols-2 {
@@ -45,20 +76,26 @@
     --ring: var(--bg-dark);
   }
 
-  /* nieaktywne: przygaszone kółko z obrysem, aktywne: białe z ciemną cyfrą */
+  /* nieaktywne: przygaszone kółko z obrysem, ukończone: obrys w kolorze etapu, aktywne: pełny kolor */
   .__dot {
     background: var(--ring);
     border: 1px solid rgb(255 255 255 / 0.2);
     box-shadow: 0 0 0 6px var(--ring);
     color: rgb(255 255 255 / 0.6);
-    transition: scale 0.3s ease, background-color 0.3s ease, color 0.3s ease;
+    transition: scale 0.3s ease, background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease, color 0.3s ease;
   }
 
   .__tab.is-active .__dot {
     scale: 1.1;
-    background: #fff;
-    border-color: #fff;
-    color: var(--bg);
+    background: var(--tone);
+    border-color: var(--tone);
+    box-shadow: 0 0 0 6px var(--ring), 0 0 40px 6px color-mix(in srgb, var(--tone) 45%, transparent);
+    color: var(--tone-text);
+  }
+
+  .__tab.is-done .__dot {
+    border-color: var(--tone);
+    color: #fff;
   }
 
   .__tab:not(.is-active) .__name {
@@ -66,21 +103,46 @@
   }
 
   .__panel {
-    background: var(--bg-dark);
-    border: 1px solid rgb(255 255 255 / 0.06);
+    --surface: var(--bg-dark);
+
+    background: radial-gradient(ellipse 65% 85% at 100% 0%, color-mix(in srgb, var(--tone) 16%, transparent) 0%, transparent 100%), var(--surface);
+    border: 1px solid color-mix(in srgb, var(--tone) 24%, transparent);
     box-shadow: 0 25px 35px rgb(5 11 25 / 0.35);
     animation: b-stages-fade 0.35s ease;
   }
 
   &.section-dark .__panel {
-    background: var(--bg);
+    --surface: var(--bg);
+  }
+
+  .__img {
+    img {
+      animation: b-stages-zoom 1s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* kolor etapu przygasza jasne zdjęcie */
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(135deg, color-mix(in srgb, var(--tone) 38%, transparent) 0%, transparent 65%),
+        rgb(15 18 25 / 0.2);
+      pointer-events: none;
+    }
+  }
+
+  .__timing {
+    background: color-mix(in srgb, var(--tone) 16%, transparent);
+    border-color: color-mix(in srgb, var(--tone) 55%, transparent);
+    color: rgb(255 255 255 / 0.9);
   }
 
   .__bar {
     background: rgb(255 255 255 / 0.12);
 
     &.is-filled {
-      background: rgb(255 255 255 / 0.7);
+      background: var(--tone);
     }
   }
 
@@ -96,8 +158,13 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .__panel {
+    .__panel,
+    .__img img {
       animation: none;
+    }
+
+    .__line-fill {
+      transition: none;
     }
   }
 }
@@ -111,5 +178,15 @@
   to {
     opacity: 1;
     translate: 0 0;
+  }
+}
+
+@keyframes b-stages-zoom {
+  from {
+    scale: 1.08;
+  }
+
+  to {
+    scale: 1;
   }
 }

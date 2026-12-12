@@ -82,6 +82,11 @@
 .b-content.is-showcase {
 	--brand-gradient: linear-gradient(90deg, var(--brand-yellow), var(--brand-orange), var(--brand-jasmine), var(--brand-purple), var(--brand-second), var(--brand-purple), var(--brand-jasmine), var(--brand-orange), var(--brand-yellow));
 
+	/* te same kolory dla światła za kursorem; żółty i pomarańczowy słabsze, bo są jaśniejsze od fioletów */
+	--light-yellow: color-mix(in srgb, var(--brand-yellow) 55%, transparent);
+	--light-orange: color-mix(in srgb, var(--brand-orange) 80%, transparent);
+	--light-gradient: linear-gradient(90deg, var(--light-yellow), var(--light-orange), var(--brand-jasmine), var(--brand-purple), var(--brand-second), var(--brand-purple), var(--brand-jasmine), var(--light-orange), var(--light-yellow));
+
 	.__halo,
 	.__frame {
 		background: var(--brand-gradient) 0 0 / 300% 100%;
@@ -127,15 +132,35 @@
 		transition: scale 2s cubic-bezier(0.22, 1, 0.36, 1);
 	}
 
-	/* odblask podążający za kursorem */
-	.__shine {
-		background: radial-gradient(circle at var(--shine-x, 50%) var(--shine-y, 50%), rgb(255 255 255 / 0.22) 0%, transparent 45%);
+	/* światło za kursorem: gradient płynie jak w ramce, a maska odsłania go wokół kursora */
+	.__shine,
+	.__frame::after {
+		background: var(--light-gradient) 0 0 / 300% 100%;
+		animation: b-content-gradient 14s linear infinite;
 		opacity: 0;
-		transition: opacity 0.4s ease;
+		transition: opacity 0.5s ease;
 	}
 
-	.__scene:hover .__shine {
-		opacity: 1;
+	/* kolorowa poświata */
+	.__shine {
+		mask-image: radial-gradient(circle 340px at var(--shine-x, 50%) var(--shine-y, 50%), rgb(0 0 0 / 0.5) 0%, rgb(0 0 0 / 0.26) 45%, transparent 100%);
+		mix-blend-mode: screen;
+	}
+
+	/* podbicie jasnych elementów zdjęcia */
+	.__frame::after {
+		content: '';
+		position: absolute;
+		inset: 0;
+		border-radius: inherit;
+		mask-image: radial-gradient(circle 260px at var(--shine-x, 50%) var(--shine-y, 50%), rgb(0 0 0 / 0.8) 0%, transparent 100%);
+		mix-blend-mode: color-dodge;
+		pointer-events: none;
+	}
+
+	.__scene:hover .__shine,
+	.__scene:hover .__frame::after {
+		opacity: 0.5;
 	}
 
 	/* słowa nagłówka zapalają się po kolei */
@@ -150,6 +175,8 @@
 		.__scene,
 		.__halo,
 		.__frame,
+		.__frame::after,
+		.__shine,
 		.__img img {
 			animation: none;
 			transition: none;

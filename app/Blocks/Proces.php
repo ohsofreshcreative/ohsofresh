@@ -54,9 +54,14 @@ class Proces extends Block
 			])
 			->addImage('image', [
 				'label' => 'Obraz w tle',
-				'instructions' => 'Opcjonalny obraz wyświetlany w tle kafelka.',
+				'instructions' => 'Obecny wygląd bloku nie pokazuje tego obrazu.',
 				'return_format' => 'array',
 				'preview_size' => 'medium',
+			])
+			->addImage('icon', [
+				'label' => 'Ikona',
+				'return_format' => 'array',
+				'preview_size' => 'thumbnail',
 			])
 			->addText('header', [
 				'label' => 'Nagłówek',
@@ -68,7 +73,8 @@ class Proces extends Block
 				'media_upload' => true,
 			])
 			->addSelect('color', [
-				'label' => 'Kolor nagłówka',
+				'label' => 'Kolor kroku',
+				'instructions' => 'Gdy wszystkie kroki mają ten sam kolor, blok sam nada im kolejne kolory.',
 				'choices' => [
 					'yellow' => 'Żółty',
 					'orange' => 'Pomarańczowy',
@@ -147,6 +153,17 @@ class Proces extends Block
 			'nomt' => '!mt-0',
 			'gap' => 'wider-gap',
 		]);
+
+		// jednakowy kolor wszystkich kroków to wartość domyślna, wtedy kolory idą po kolei
+		if (count(array_unique(array_column($fields['r_proces'], 'color'))) <= 1) {
+			$palette = ['yellow', 'orange', 'jasmine', 'dark-purple', 'purple', 'blue'];
+
+			foreach (array_keys($fields['r_proces']) as $index) {
+				$fields['r_proces'][$index]['color'] = $palette[$index % count($palette)];
+			}
+		}
+
+		$fields['lineColors'] = Timeline::lineColors($fields['r_proces']);
 
 		return $fields;
 	}

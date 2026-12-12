@@ -60,12 +60,28 @@
 
   /* zasady: wspólny panel z polami rozdzielonymi cienkimi liniami */
   .__grid {
+    position: relative;
     background: var(--bg-dark);
     border: 1px solid rgb(255 255 255 / 0.08);
+
+    /* delikatne białe światło za kursorem, pozycję ustawia pillars.js */
+    &::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle 210px at var(--x, 50%) var(--y, 50%), rgb(255 255 255 / 0.07) 0%, transparent 100%);
+      opacity: 0;
+      transition: opacity 0.5s ease;
+      pointer-events: none;
+    }
+
+    &.is-lit::before {
+      opacity: 1;
+    }
   }
 
   &.section-dark .__grid {
-    background: var(--bg);
+    background-color: var(--bg);
   }
 
   .__cell {
@@ -90,17 +106,6 @@
       --tone: var(--brand-second);
     }
 
-    /* światło za kursorem, pozycję ustawia pillars.js */
-    &::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: radial-gradient(circle 380px at var(--x, 0) var(--y, 0), color-mix(in srgb, var(--tone) 24%, transparent) 0%, transparent 100%);
-      opacity: 0;
-      transition: opacity 0.5s ease;
-      pointer-events: none;
-    }
-
     .__icon {
       background: color-mix(in srgb, var(--tone) 28%, transparent);
       border-color: color-mix(in srgb, var(--tone) 65%, transparent);
@@ -110,10 +115,6 @@
     &:hover .__icon {
       background: color-mix(in srgb, var(--tone) 60%, transparent);
     }
-  }
-
-  .__grid.is-lit .__cell::before {
-    opacity: 1;
   }
 
   .__txt > :last-child,
