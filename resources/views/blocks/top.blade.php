@@ -1,5 +1,9 @@
 <!--- top --->
 
+@if (!empty($block->preview))
+@include('blocks.previews.preview-top')
+@else
+
 <section
 	data-gsap-anim="section"
 	@if(!empty($section_id)) id="{{ $section_id }}" @endif
@@ -27,3 +31,5 @@
 		</div>
 	</div>
 </section>
+
+@endif

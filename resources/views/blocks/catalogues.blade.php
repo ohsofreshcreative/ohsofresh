@@ -1,3 +1,7 @@
+@if (!empty($block->preview))
+@include('blocks.previews.preview-catalogues')
+@else
+
 @php
 
 $groups = [];
@@ -83,3 +87,5 @@ $groups[] = [
 
 	</div>
 </section>
+
+@endif

@@ -1,3 +1,7 @@
+@if (!empty($block->preview))
+@include('blocks.previews.preview-stages')
+@else
+
 @php
 $stagesTotal = count($r_stages ?? []);
 $navGrid = match ($stagesTotal) {
@@ -159,3 +163,5 @@ $lineColors = implode(', ', array_map(fn ($index) => "var(--brand-{$stageTone($i
     @endif
   </div>
 </section>
+
+@endif

@@ -60,3 +60,13 @@ add_filter('woocommerce_coming_soon_template', function ($template) {
     
     return $template;
 });
+
+/*--- ACF: PRZYCISK „EDYTUJ SEKCJĘ” (otwiera wysuwany panel z polami bloku) ---*/
+
+// Ikona ołówka na pasku narzędzi nad blokiem.
+add_filter('gettext_acf', function ($translated, $text) {
+    return $text === 'Edit Block' ? 'Edytuj sekcję' : $translated;
+}, 10, 2);
+
+// Przycisk w panelu bocznym.
+add_filter('acf/blocks/default_expanded_editor_button_text', fn () => 'Edytuj sekcję');

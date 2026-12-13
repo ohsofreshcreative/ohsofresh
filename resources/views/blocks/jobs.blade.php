@@ -1,5 +1,9 @@
 <!--- jobs --->
 
+@if (!empty($block->preview))
+@include('blocks.previews.preview-jobs')
+@else
+
 <section
   data-gsap-anim="section"
   @if (!empty($section_id)) id="{{ $section_id }}" @endif
@@ -85,3 +89,5 @@
     </dialog>
   @endif
 </section>
+
+@endif

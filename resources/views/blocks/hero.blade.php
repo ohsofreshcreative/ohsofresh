@@ -1,5 +1,9 @@
 <!-- hero --->
 
+@if (!empty($block->preview))
+@include('blocks.previews.preview-hero')
+@else
+
 @php($hero_uid = wp_unique_id('hero-'))
 
 <section
@@ -87,3 +91,5 @@
     @endif
 
 </section>
+
+@endif

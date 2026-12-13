@@ -1,5 +1,9 @@
 <!--- video -->
 
+@if (!empty($block->preview))
+@include('blocks.previews.preview-video')
+@else
+
 @php($video_uid = wp_unique_id('video-'))
 
 <section
@@ -54,3 +58,5 @@
 });
 
 </script>
+
+@endif

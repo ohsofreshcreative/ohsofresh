@@ -1,5 +1,9 @@
 <!--- slider - realizacje --->
 
+@if (!empty($block->preview))
+@include('blocks.previews.preview-slider')
+@else
+
 @php $bgClass = ($background && $background !== 'none') ? $background : ''; @endphp
 
 <section
@@ -86,3 +90,5 @@
 		</div>
 	</div>
 </section>
+
+@endif

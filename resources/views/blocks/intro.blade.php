@@ -1,3 +1,7 @@
+@if (!empty($block->preview))
+@include('blocks.previews.preview-intro')
+@else
+
 @php
 $statsGrid = match (count($r_intro ?? [])) {
   1 => 'grid-cols-1',
@@ -82,3 +86,5 @@ $statsGrid = match (count($r_intro ?? [])) {
     @endif
   </div>
 </section>
+
+@endif

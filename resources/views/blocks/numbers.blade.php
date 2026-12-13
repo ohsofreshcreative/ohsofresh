@@ -1,3 +1,7 @@
+@if (!empty($block->preview))
+@include('blocks.previews.preview-numbers')
+@else
+
 @php
 // Pełne nazwy klas (nie sklejane), żeby Tailwind je wykrył przy buildzie.
 $gridClass = match (min(count($r_numbers ?? []), 5)) {
@@ -42,3 +46,5 @@ $gridClass = match (min(count($r_numbers ?? []), 5)) {
 	</div>
 
 </section>
+
+@endif
