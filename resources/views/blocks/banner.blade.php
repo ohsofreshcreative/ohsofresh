@@ -18,7 +18,7 @@
 	@endif
 
 	@if (!empty($g_banner['video']) || !empty($g_banner['image']))
-	<div class="absolute inset-x-0 top-0 h-[40svh] sm:h-full z-1 pointer-events-none" style="background: linear-gradient(0deg, rgba(21, 25, 35, 1) 0%, rgba(21, 25, 35, 0) 60%), linear-gradient(90deg, rgba(41, 7, 81, 1) 0%, rgba(41, 7, 81, 0.4) 100%);"></div>
+	<div class="__overlay absolute inset-x-0 top-0 h-[40svh] sm:h-full z-1 pointer-events-none" aria-hidden="true"></div>
 	@endif
 
 <!-- 	@if (!empty($g_banner['video']) || !empty($g_banner['image']))
