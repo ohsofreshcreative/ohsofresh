@@ -6,21 +6,20 @@ use Walker_Nav_Menu;
 
 class MobileDropdownWalker extends Walker_Nav_Menu
 {
-    private $current_item_url;
+    /**
+     * Kolejny numer pozycji głównego poziomu — steruje opóźnieniem animacji wejścia (--i).
+     */
+    private int $index = 0;
 
     /**
      * Starts the list before the elements are added.
      */
     public function start_lvl(&$output, $depth = 0, $args = null)
     {
-        // Dodajemy link do strony nadrzędnej jako pierwszy element podmenu
-        if ($depth === 0 && isset($this->current_item_url)) {
-            $output .= "\n<ul x-show=\"open\" x-transition class=\"pl-4 mt-2 space-y-2\" style=\"display: none;\">\n";
-            unset($this->current_item_url); // Czyścimy właściwość po użyciu
-        } else {
-            // Submenu jest domyślnie ukryte i pojawia się z animacją.
-            $output .= "\n<ul x-show=\"open\" x-transition class=\"pl-4 mt-2 space-y-2\" style=\"display: none;\">\n";
-        }
+        // Płynne zwijanie przez grid-template-rows (0fr ↔ 1fr), bez pluginu collapse.
+        // Ukryte podmenu dostaje visibility: hidden, żeby jego linki nie łapały fokusu.
+        $output .= "\n" . '<div class="grid transition-[grid-template-rows] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]" :class="open ? \'grid-rows-[1fr]\' : \'grid-rows-[0fr]\'">';
+        $output .= '<ul class="min-h-0 overflow-hidden transition-[visibility] duration-500" :class="{ \'invisible\': !open }">' . "\n";
     }
 
     /**
@@ -28,29 +27,51 @@ class MobileDropdownWalker extends Walker_Nav_Menu
      */
     public function start_el(&$output, $item, $depth = 0, $args = null, $id = 0)
     {
-        $has_children = in_array('menu-item-has-children', $item->classes);
-        
-        // Zapisujemy URL elementu nadrzędnego, aby użyć go w start_lvl
-        if ($has_children) {
-            $this->current_item_url = $item->url;
+        $classes = (array) $item->classes;
+        $has_children = in_array('menu-item-has-children', $classes, true);
+        $is_current = (bool) array_intersect(['current-menu-item', 'current-menu-ancestor', 'current-menu-parent'], $classes);
+
+        if ($depth === 0) {
+            $output .= sprintf(
+                '<li class="border-b border-white/10" style="--i: %d"%s>',
+                $this->index++,
+                $has_children ? ' x-data="{ open: false }"' : ''
+            );
+
+            $link_class = 'group flex w-full items-center justify-between gap-4 py-4 text-left font-header text-h4 !font-semibold transition-colors duration-300 '
+                . ($is_current ? '!text-primary' : '!text-white hover:!text-primary');
+
+            if ($has_children) {
+                $output .= '<button type="button" @click="open = !open" :aria-expanded="open.toString()" class="' . $link_class . '">';
+                $output .= '<span>' . esc_html($item->title) . '</span>';
+                $output .= '<span class="grid size-9 shrink-0 place-items-center rounded-full border border-white/15 transition duration-300" :class="{ \'rotate-45 border-primary bg-primary !text-brand-body\': open }" aria-hidden="true">';
+                $output .= '<svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14" /></svg>';
+                $output .= '</span>';
+                $output .= '</button>';
+            } else {
+                $output .= '<a href="' . esc_url($item->url) . '" class="' . $link_class . '"' . ($is_current ? ' aria-current="page"' : '') . '>';
+                $output .= '<span>' . esc_html($item->title) . '</span>';
+                $output .= '<svg class="size-5 shrink-0 -translate-x-2 opacity-0 transition duration-300 group-hover:translate-x-0 group-hover:opacity-100" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>';
+                $output .= '</a>';
+            }
+
+            return;
         }
 
-        // Case 1: Element ma dzieci (submenu).
+        // Podmenu: mniejsze linki, z kreską przy aktualnej podstronie.
+        $output .= '<li class="first:pt-1 last:pb-5"' . ($has_children ? ' x-data="{ open: false }"' : '') . '>';
+
+        $sub_class = 'flex items-center gap-3 py-2 text-lg transition-colors duration-300 '
+            . ($is_current ? '!text-primary' : '!text-white/70 hover:!text-primary');
+
         if ($has_children) {
-            $output .= '<li x-data="{ open: false }">';
-            
-            // Używamy klas `block py-1` dla spójności, dodając `relative` do pozycjonowania strzałki
-            $output .= '<button @click="open = !open" class="block w-full py-1 text-left relative">';
-            $output .= '<span class="!text-white !text-xl hover:!text-primary-400">' . esc_html($item->title) . '</span>';
-            
-            // Pozycjonujemy strzałkę absolutnie wewnątrz przycisku
-            $output .= '<svg class="w-5 h-5 text-primary-light transition-transform duration-200 shrink-0 absolute top-1/2 right-0 -translate-y-1/2" :class="{ \'rotate-180\': open }" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" /></svg>';
+            $output .= '<button type="button" @click="open = !open" :aria-expanded="open.toString()" class="' . $sub_class . ' w-full text-left">';
+            $output .= esc_html($item->title);
+            $output .= '<svg class="size-4 shrink-0 transition-transform duration-300" :class="{ \'rotate-180\': open }" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>';
             $output .= '</button>';
-        } 
-        // Case 2: Zwykły element menu, bez dzieci.
-        else {
-            $output .= '<li>';
-            $output .= '<a href="' . esc_attr($item->url) . '" class="block py-1">';
+        } else {
+            $output .= '<a href="' . esc_url($item->url) . '" class="' . $sub_class . '"' . ($is_current ? ' aria-current="page"' : '') . '>';
+            $output .= '<span class="h-px w-4 shrink-0 bg-current opacity-40" aria-hidden="true"></span>';
             $output .= esc_html($item->title);
             $output .= '</a>';
         }
@@ -69,6 +90,6 @@ class MobileDropdownWalker extends Walker_Nav_Menu
      */
     public function end_lvl(&$output, $depth = 0, $args = null)
     {
-        $output .= "</ul>\n";
+        $output .= "</ul></div>\n";
     }
 }
