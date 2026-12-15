@@ -1,9 +1,9 @@
 .b-intro {
-  /* ten sam układ gradientów co w bloku banner */
+  /* układ gradientów jak w bloku banner, w niebiesko-fioletowym odcieniu jak w bloku statement */
   .__overlay {
     background:
       linear-gradient(0deg, rgb(21 25 35 / 1) 0%, rgb(21 25 35 / 0) 55%),
-      linear-gradient(90deg, rgb(var(--t-dark) / 1) 0%, rgb(var(--t-dark) / 0.85) 40%, rgb(var(--t-dark) / 0.2) 100%);
+      linear-gradient(90deg, rgb(16 14 42 / 1) 0%, rgb(18 14 46 / 0.85) 40%, rgb(24 14 54 / 0.2) 100%);
   }
 
   .__accent {
