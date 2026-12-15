@@ -188,8 +188,8 @@ class Profit extends Block
 	{
 		$count = 18;
 		$start = 0.34;
-		$after = 30;
-		$before = $after + 34 * (min($ratio - 1, 1.5) / 1.5) ** 0.7;
+		$after = 24;
+		$before = $after + 41 * (min($ratio - 1, 1.5) / 1.5) ** 0.7;
 		$points = [];
 
 		for ($i = 0; $i <= $count; $i++) {
