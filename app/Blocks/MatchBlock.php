@@ -45,13 +45,18 @@ class MatchBlock extends Block
 			->addText('question', ['label' => 'Pytanie nad listą'])
 			->addText('match_label', ['label' => 'Nadtytuł karty dopasowania'])
 			->addText('keep_label', ['label' => 'Nagłówek „co zyskujesz”'])
+			->addText('note', [
+				'label' => 'Notka pod przyciskiem',
+				'instructions' => 'Wyświetla się pod przyciskiem w każdej sytuacji.',
+				'default_value' => '30 minut · Bez zobowiązań · Konkretne wskazówki na start',
+			])
 			->endGroup()
 
 			/*--- SYTUACJE ---*/
 			->addTab('Sytuacje', ['placement' => 'top'])
 			->addRepeater('r_match', [
 				'label' => 'Sytuacje',
-				'layout' => 'table',
+				'layout' => 'block',
 				'min' => 1,
 				'max' => 5,
 				'button_label' => 'Dodaj sytuację',

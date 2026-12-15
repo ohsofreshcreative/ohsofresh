@@ -48,7 +48,7 @@ class Stages extends Block
 			->addTab('Etapy', ['placement' => 'top'])
 			->addRepeater('r_stages', [
 				'label' => 'Etapy',
-				'layout' => 'table',
+				'layout' => 'block',
 				'min' => 1,
 				'max' => 4,
 				'button_label' => 'Dodaj etap',

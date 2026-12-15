@@ -29,6 +29,9 @@ document.addEventListener('DOMContentLoaded', () => {
   if (document.querySelector('.b-scope')) import('./blocks/scope');
   if (document.querySelector('.b-stages')) import('./blocks/stages');
   if (document.querySelector('.b-match')) import('./blocks/match');
+  if (document.querySelector('.b-statement')) import('./blocks/statement');
+  if (document.querySelector('.b-profit')) import('./blocks/profit');
+  if (document.querySelector('.b-calc')) import('./blocks/calc');
   if (document.querySelector('.b-timeline')) import('./blocks/timeline');
   if (document.querySelector('.b-compare')) import('./blocks/compare');
   if (document.querySelector('.b-content.is-showcase')) import('./blocks/content');

@@ -96,6 +96,10 @@
                 <div class="inline-buttons m-btn">
                   <x-button :href="$item['button']['url']" variant="primary">{{ $item['button']['title'] }}</x-button>
                 </div>
+
+                @if (!empty($g_match['note']))
+                  <div class="mt-4 text-sm text-white/60">{{ $g_match['note'] }}</div>
+                @endif
               @endif
             </div>
           @endforeach

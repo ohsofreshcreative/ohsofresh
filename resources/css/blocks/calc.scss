@@ -1,0 +1,117 @@
+.b-calc {
+  .__accent {
+    color: var(--color-primary);
+    /* globalna reguła `span` ustawia 400 */
+    font-weight: inherit;
+  }
+
+  .__value {
+    font: inherit;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .__intro > :last-child {
+    margin-bottom: 0;
+  }
+
+  .__panel {
+    background: var(--bg-dark);
+    border: 1px solid rgb(255 255 255 / 0.1);
+    box-shadow: 0 30px 90px color-mix(in srgb, var(--brand-purple) 35%, transparent);
+  }
+
+  /* gradient marki bez żółtego, żeby biały tekst był czytelny; większy od pola, bo powoli płynie */
+  .__result::before {
+    content: '';
+    position: absolute;
+    inset: -50%;
+    z-index: -1;
+    background: linear-gradient(125deg, var(--brand-orange) 25%, var(--brand-jasmine) 42%, var(--brand-dark-purple) 56%, var(--brand-second) 75%);
+    animation: b-calc-flow 12s ease-in-out infinite alternate;
+  }
+
+  /* kwota skaluje się do szerokości pola, żeby zmieściły się też miliony */
+  .__cost-wrap {
+    container-type: inline-size;
+  }
+
+  .__cost {
+    font-family: var(--header);
+    font-size: clamp(34px, 13.5cqi, 88px);
+    font-weight: 600;
+    line-height: 1.15;
+  }
+
+  .__range {
+    --track: linear-gradient(90deg, var(--brand-yellow), var(--brand-orange)) 0 0 / var(--fill, 0%) 100% no-repeat, rgb(255 255 255 / 0.14);
+
+    height: 32px;
+    appearance: none;
+    background: transparent;
+    cursor: pointer;
+
+    &::-webkit-slider-runnable-track {
+      height: 8px;
+      border-radius: 99px;
+      background: var(--track);
+    }
+
+    &::-moz-range-track {
+      height: 8px;
+      border-radius: 99px;
+      background: var(--track);
+    }
+
+    &::-webkit-slider-thumb {
+      appearance: none;
+      width: 32px;
+      height: 32px;
+      margin-top: -12px;
+      border: 8px solid #fff;
+      border-radius: 50%;
+      background: var(--brand-orange);
+      box-shadow: 0 4px 18px rgb(0 0 0 / 0.45);
+      transition: scale 0.2s ease;
+    }
+
+    &::-moz-range-thumb {
+      width: 16px;
+      height: 16px;
+      border: 8px solid #fff;
+      border-radius: 50%;
+      background: var(--brand-orange);
+      box-shadow: 0 4px 18px rgb(0 0 0 / 0.45);
+      transition: scale 0.2s ease;
+    }
+
+    &:hover::-webkit-slider-thumb {
+      scale: 1.12;
+    }
+
+    &:hover::-moz-range-thumb {
+      scale: 1.12;
+    }
+
+    &:focus-visible {
+      outline: 2px solid #fff;
+      outline-offset: 6px;
+      border-radius: 99px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .__result::before {
+      animation: none;
+    }
+  }
+}
+
+@keyframes b-calc-flow {
+  from {
+    transform: translate(-12%, -6%);
+  }
+
+  to {
+    transform: translate(12%, 6%);
+  }
+}

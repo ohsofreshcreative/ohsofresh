@@ -38,13 +38,13 @@
       @endif
 
       @if (!empty($r_booking))
-        <ul class="mt-10 space-y-6">
+        <ul class="mt-6 space-y-6">
           @foreach ($r_booking as $item)
             <li data-gsap-element="stagger" class="__promise flex items-start gap-4">
-              <span class="__icon flex size-11 shrink-0 items-center justify-center rounded-full bg-primary text-page" aria-hidden="true">
-                <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5" /></svg>
+              <span class="__icon flex size-7 shrink-0 items-center justify-center rounded-full border border-primary/40 bg-primary/10 text-primary" aria-hidden="true">
+                <svg class="size-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5" /></svg>
               </span>
-              <div class="pt-1">
+              <div>
                 @if (!empty($item['header']))
                   <div class="font-header font-semibold text-white">{{ $item['header'] }}</div>
                 @endif
@@ -58,7 +58,7 @@
       @endif
 
       @if (!empty($phone) || !empty($mail))
-        <div data-gsap-element="data" class="__contact contact-info m-btn grid gap-3">
+        <div data-gsap-element="data" class="__contact contact-info m-btn grid gap-3 border-t border-white/15 pt-8">
           @if (!empty($phone))
             <a class="__phone flex w-max items-center !text-xl" href="tel:{{ preg_replace('/\s+/', '', $phone) }}">{{ $phone }}</a>
           @endif
