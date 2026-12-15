@@ -23,7 +23,7 @@
 		</figure>
 		@endif
 
-		<div class="absolute inset-0 z-1 pointer-events-none" style="background: linear-gradient(0deg, rgba(16, 19, 27, 1) 0%, rgba(16, 19, 27, 0) 60%), linear-gradient(90deg, rgba(41, 7, 81, 1) 0%, rgba(41, 7, 81, 0.6) 100%);"></div>
+		<div class="__overlay absolute inset-0 z-1 pointer-events-none" aria-hidden="true"></div>
 
 		<div class="__inside c-main grid grid-cols-1 md:grid-cols-2 items-center gap-6 relative z-20">
 			<div class="__content w-full md:w-2/3">
