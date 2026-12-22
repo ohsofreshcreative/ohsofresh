@@ -55,7 +55,7 @@
 
 		@if ($note)
 		<div data-gsap-element="txt" class="__note mt-14 flex w-full flex-col gap-5 radius px-5 py-5 lg:flex-row lg:items-center lg:justify-between lg:px-6">
-			<div class="flex items-center gap-4">
+			<div class="flex flex-col items-start gap-4 lg:flex-row lg:items-center">
 				<span class="__lock flex size-10 shrink-0 items-center justify-center rounded-full" aria-hidden="true">
 					<svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2" /><path d="M8 11V7a4 4 0 0 1 8 0v4" /></svg>
 				</span>

@@ -4,6 +4,8 @@
 	@media (max-width: 1023px) {
 		--spt: 152px;
 		--btns-fontsize: 18px;
+		/* następny blok (usługi) ma „nomt” pod pełnoekranowe hero z desktopu, więc odstęp daje hero */
+		padding-bottom: var(--smt);
 	}
 
 	/* wygaszenie dołu tylko od lg — na mobile ucinało ostatnie filary */
