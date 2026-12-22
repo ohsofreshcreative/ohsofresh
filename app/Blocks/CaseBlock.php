@@ -146,6 +146,7 @@ class CaseBlock extends Block
 		$fields = [
 			'g_case' => $case,
 			'header_class' => $header_classes[$case['color'] ?? 'yellow'] ?? 'yellow-stroke',
+			'sections' => $this->sections($case),
 			'section_id' => get_field('section_id'),
 			'section_class' => get_field('section_class'),
 			'flip' => (bool) get_field('flip'),
@@ -163,5 +164,41 @@ class CaseBlock extends Block
 		]);
 
 		return $fields;
+	}
+	/**
+	 * Treść jako lista części [header, text] do kolumn „Wyzwanie” / „Rozwiązanie”.
+	 * Osobne pola header1/text1, header2/text2 mają pierwszeństwo; w przeciwnym razie
+	 * jedno pole WYSIWYG jest dzielone na nagłówkach <h3>.
+	 */
+	private function sections(array $case): array
+	{
+		$sections = [];
+
+		foreach ([1, 2] as $i) {
+			if (!empty($case["header{$i}"]) || !empty($case["text{$i}"])) {
+				$sections[] = ['header' => $case["header{$i}"] ?? '', 'text' => $case["text{$i}"] ?? ''];
+			}
+		}
+
+		$text = (string) ($case['text'] ?? '');
+		if (trim(wp_strip_all_tags($text)) === '') {
+			return $sections;
+		}
+
+		$parts = preg_split('/<h3[^>]*>(.*?)<\/h3>/is', $text, -1, PREG_SPLIT_DELIM_CAPTURE);
+		$isEmpty = fn (string $html) => trim(str_replace('&nbsp;', '', wp_strip_all_tags($html))) === '';
+
+		if (!$isEmpty($parts[0])) {
+			$sections[] = ['header' => '', 'text' => $parts[0]];
+		}
+
+		for ($i = 1; $i < count($parts); $i += 2) {
+			$body = $parts[$i + 1] ?? '';
+			/* puste akapity z edytora na końcu treści */
+			$body = preg_replace('/(<p>(&nbsp;|\s)*<\/p>\s*)+$/i', '', $body);
+			$sections[] = ['header' => wp_strip_all_tags($parts[$i]), 'text' => $isEmpty($body) ? '' : $body];
+		}
+
+		return $sections;
 	}
 }

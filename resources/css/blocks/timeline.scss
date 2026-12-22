@@ -100,6 +100,20 @@
     }
   }
 
+  /* wyróżniony krok: mocniejsza poświata w kolorze kroku, ramka i miękki blask */
+  .__item.is-featured {
+    .__card {
+      border-color: color-mix(in srgb, var(--tone) 40%, transparent);
+      background:
+        radial-gradient(circle at 0 0, color-mix(in srgb, var(--tone) 34%, transparent) 0%, transparent 65%),
+        radial-gradient(circle at 100% 100%, color-mix(in srgb, var(--tone) 12%, transparent) 0%, transparent 55%),
+        var(--surface);
+      box-shadow:
+        0 0 70px color-mix(in srgb, var(--tone) 16%, transparent),
+        0 25px 35px rgb(5 11 25 / 0.35);
+    }
+  }
+
   @media (min-width: 1024px) {
     .__card::before {
       right: auto;
@@ -110,6 +124,29 @@
     .__card--right::before {
       right: 100%;
       left: auto;
+    }
+  }
+
+  /* punktor w kolorze kroku, reset Tailwinda zdejmuje list-style */
+  .__txt ul {
+    display: grid;
+    gap: 6px;
+    margin-top: 16px;
+
+    li {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+
+      &::before {
+        content: '';
+        flex-shrink: 0;
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: var(--tone);
+        transform: translateY(-2px);
+      }
     }
   }
 

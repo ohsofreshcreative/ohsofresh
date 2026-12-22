@@ -14,41 +14,27 @@
   ])>
 
   <div class="__wrapper c-main">
-    <div class="__inside relative overflow-hidden border border-brand-second bg-background-dark px-6 py-24 md:px-10 md:py-32 lg:py-36">
+    <div class="__card relative isolate overflow-hidden radius-img bg-background-dark px-6 py-16 sm:px-10 lg:px-16 lg:py-24">
       @if (!empty($g_reach['image']))
-        <figure class="__img absolute inset-0 z-0 m-0 h-full w-full" aria-hidden="true">
-          <picture class="block h-full w-full">
-            <img
-              class="h-full w-full object-cover"
-              src="{{ $g_reach['image']['url'] }}"
-              alt=""
-              loading="lazy"
-              decoding="async">
-          </picture>
+        <figure class="absolute inset-0 -z-10 m-0" aria-hidden="true">
+          {!! wp_get_attachment_image($g_reach['image']['ID'], 'full', false, ['class' => 'absolute inset-0 h-full w-full object-cover object-right', 'alt' => '', 'loading' => 'lazy', 'sizes' => '(min-width: 1376px) 1376px, 100vw']) !!}
         </figure>
       @endif
 
-      <div class="__overlay pointer-events-none absolute inset-0 z-10" aria-hidden="true"></div>
+      <div class="__overlay pointer-events-none absolute inset-0 -z-10" aria-hidden="true"></div>
 
-      <div class="__content relative z-20 mx-auto flex w-full flex-col items-center text-center">
+      <div class="__content max-w-xl">
         @if (!empty($g_reach['header']))
-          <h2 data-gsap-element="header" class="w-full text-h3 text-white lg:w-5/12">
-            {{ $g_reach['header'] }}
-          </h2>
+          <h2 data-gsap-element="header" class="text-h2 text-white">{{ $g_reach['header'] }}</h2>
         @endif
 
         @if (!empty($g_reach['text']))
-          <div data-gsap-element="txt" class="m-header w-full text-xl leading-7 text-white md:text-2xl lg:w-7/12">
-            {!! $g_reach['text'] !!}
-          </div>
+          <div data-gsap-element="txt" class="__txt mt-6 text-white/75">{!! $g_reach['text'] !!}</div>
         @endif
 
         @if (!empty($g_reach['button']))
           <div class="inline-buttons m-btn">
-            <x-button
-              :href="$g_reach['button']['url']"
-              variant="primary"
-              data-gsap-element="btn">
+            <x-button :href="$g_reach['button']['url']" variant="primary" data-gsap-element="btn">
               {{ $g_reach['button']['title'] }}
             </x-button>
           </div>

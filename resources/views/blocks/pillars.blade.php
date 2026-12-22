@@ -45,11 +45,14 @@
     @endif
 
     @if (!empty($r_pillars))
+      {{-- cztery karty w jednym rzędzie zamiast 3 + 1 --}}
       <div
         @if (!$blockers) data-pillars-grid @endif
         @class([
           '__cards grid grid-cols-1 gap-8 sm:grid-cols-2 lg:col-span-2' => $blockers,
-          '__grid mt-12 grid grid-cols-1 overflow-hidden radius-img sm:grid-cols-2 lg:mt-16 lg:grid-cols-3' => !$blockers,
+          '__grid mt-12 grid grid-cols-1 overflow-hidden radius-img sm:grid-cols-2 lg:mt-16' => !$blockers,
+          'lg:grid-cols-3' => !$blockers && count($r_pillars) !== 4,
+          'xl:grid-cols-4' => !$blockers && count($r_pillars) === 4,
         ])>
         @foreach ($r_pillars as $item)
           <article

@@ -263,6 +263,7 @@
 @import '../css/blocks/statement.scss';
 @import '../css/blocks/profit.scss';
 @import '../css/blocks/goals.scss';
+@import '../css/blocks/vision.scss';
 /*-- NOT USED ---*/
 @import '../css/blocks/calc.scss';
 @import '../css/blocks/about.scss';

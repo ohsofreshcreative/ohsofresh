@@ -124,8 +124,8 @@ class DropdownWalker extends Walker_Nav_Menu
 		if ($depth === 0) {
 	$output .= '<li class="mega-menu__cta">'
 		. '<div class="mega-menu__cta-inner">'
-		. '<p class="mega-menu__cta-title">' . esc_html__('Projektujemy strony, które napędzają biznes.', 'sage') . '</p>'
-		. '<p class="mega-menu__cta-text">' . esc_html__('Łączymy przemyślany UX, indywidualny design i nowoczesne technologie, tworząc rozwiązania dopasowane do celów Twojej firmy.', 'sage') . '</p>'
+		. '<p class="mega-menu__cta-title">' . esc_html__('Strona to dopiero początek.', 'sage') . '</p>'
+		. '<p class="mega-menu__cta-text">' . esc_html__('Budujemy, dbamy, rozwijamy i transformujemy. Wspieramy Twoją firmę na każdym etapie rozwoju, od strony po automatyzację procesów.', 'sage') . '</p>'
 		. '<a class="mega-menu__cta-button" href="' . esc_url(home_url('/kontakt/')) . '">'
 		. esc_html__('Szybka wycena', 'sage')
 		. '<svg class="size-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 15 15 5M8 5h7v7"/></svg>'

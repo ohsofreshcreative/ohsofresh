@@ -16,7 +16,10 @@
   @if (!empty($g_statement['image']))
     <div class="__scene absolute inset-0" data-statement-scene aria-hidden="true">
       {!! wp_get_attachment_image($g_statement['image']['ID'], 'full', false, ['class' => 'absolute inset-0 h-full w-full object-cover max-lg:object-[84%_50%]', 'alt' => '', 'sizes' => '(max-aspect-ratio: 16/9) 180vh, 100vw']) !!}
-      <canvas class="absolute inset-0 h-full w-full opacity-0 transition-opacity duration-700"></canvas>
+      {{-- bez canvasu statement.js nie startuje --}}
+      @unless ($noglass)
+        <canvas class="absolute inset-0 h-full w-full opacity-0 transition-opacity duration-700"></canvas>
+      @endunless
       <div class="__overlay absolute inset-0"></div>
     </div>
   @endif

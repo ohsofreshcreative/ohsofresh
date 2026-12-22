@@ -12,6 +12,8 @@
   gtag('config', 'G-SQ174R43RG');
 </script>
 
+<script>!function(key) {if (window.reb2b) return;window.reb2b = {loaded: true};var s = document.createElement("script");s.async = true;s.src = "https://ddwl4m2hdecbv.cloudfront.net/b/" + key + "/" + key + ".js.gz";document.getElementsByTagName("script")[0].parentNode.insertBefore(s, document.getElementsByTagName("script")[0]);}("EN4M0HJP38OM");</script>
+
 <script async src="https://analytics.sayprimer.com/primerAnalytics.js?clientId=1148de87-7df9-42bd-9df6-6d9fe032ec39"></script>
 
 <script async src="https://cdn.wholayer.com/t.js" data-site="site_nuh7yWPjJYXK"></script>

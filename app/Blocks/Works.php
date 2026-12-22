@@ -80,16 +80,76 @@ class Works extends Block
 		return $works;
 	}
 
+	/**
+	 * Filtry nad listą: wartość w adresie => etykieta i kategorie realizacji, które obejmuje.
+	 * Filtr pokazuje się tylko wtedy, gdy ma co najmniej jedną opublikowaną realizację.
+	 */
+	private const FILTERS = [
+		'strony-i-ecommerce' => [
+			'label' => 'Strony i e-commerce',
+			'terms' => ['strony-internetowe', 'sklepy-internetowe', 'platformy-b2b'],
+		],
+		'transformacja-cyfrowa' => [
+			'label' => 'Transformacja cyfrowa',
+			'terms' => ['transformacja-cyfrowa'],
+		],
+	];
+
+	private const FILTER_PARAM = 'kategoria';
+
+	private const FILTER_ANCHOR = 'filtry';
+
 	public function with(): array
 	{
 		$paged = max(1, (int) get_query_var('paged'), (int) get_query_var('page'));
-		$query = new \WP_Query([
+
+		$published = get_posts([
+			'post_type' => 'works',
+			'post_status' => 'publish',
+			'posts_per_page' => -1,
+			'fields' => 'ids',
+		]);
+		$used = $published ? wp_get_object_terms($published, 'offer_category', ['fields' => 'slugs']) : [];
+		$used = is_wp_error($used) ? [] : $used;
+		$available = array_filter(self::FILTERS, fn ($filter) => array_intersect($filter['terms'], $used));
+
+		$current = isset($_GET[self::FILTER_PARAM]) ? sanitize_key(wp_unslash($_GET[self::FILTER_PARAM])) : '';
+		$current = isset($available[$current]) ? $current : '';
+
+		$filters = [];
+
+		if (!empty($available)) {
+			$base = remove_query_arg([self::FILTER_PARAM, 'paged'], get_permalink());
+			// kotwica: po przeładowaniu strona przewija się z powrotem do filtrów
+			$anchor = '#' . self::FILTER_ANCHOR;
+			$filters[] = ['label' => 'Wszystkie', 'url' => $base . $anchor, 'active' => $current === ''];
+
+			foreach ($available as $slug => $filter) {
+				$filters[] = [
+					'label' => $filter['label'],
+					'url' => add_query_arg(self::FILTER_PARAM, $slug, $base) . $anchor,
+					'active' => $current === $slug,
+				];
+			}
+		}
+
+		$args = [
 			'post_type' => 'works',
 			'posts_per_page' => (int) get_option('posts_per_page'),
 			'paged' => $paged,
 			'post_status' => 'publish',
 			'orderby' => ['menu_order' => 'ASC', 'date' => 'DESC', 'ID' => 'DESC'],
-		]);
+		];
+
+		if ($current !== '') {
+			$args['tax_query'] = [[
+				'taxonomy' => 'offer_category',
+				'field' => 'slug',
+				'terms' => self::FILTERS[$current]['terms'],
+			]];
+		}
+
+		$query = new \WP_Query($args);
 
 		$items = [];
 
@@ -125,6 +185,8 @@ class Works extends Block
 		$fields = [
 			'g_works' => get_field('g_works'),
 			'items' => $items,
+			'filters' => $filters,
+			'filtersAnchor' => self::FILTER_ANCHOR,
 			'pagination' => $pagination ?: [],
 			'section_id' => get_field('section_id'),
 			'section_class' => get_field('section_class'),

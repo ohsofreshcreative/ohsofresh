@@ -32,7 +32,7 @@ class Statement extends Block
 			->addGroup('g_statement', ['label' => ''])
 			->addImage('image', [
 				'label' => 'Zdjęcie w tle',
-				'instructions' => 'Ruch szkła jest dopasowany do zdjęcia z laptopem (to samo co na podstronie transformacji). Przy innym zdjęciu trzeba poprawić go w kodzie.',
+				'instructions' => 'Ruch szkła jest dopasowany do zdjęcia z laptopem (to samo co na podstronie transformacji). Przy innym zdjęciu włącz „Bez efektu szkła” w ustawieniach bloku.',
 				'return_format' => 'array',
 				'preview_size' => 'medium',
 			])
@@ -104,6 +104,13 @@ class Statement extends Block
 				'ui_on_text' => 'Tak',
 				'ui_off_text' => 'Nie',
 			])
+			->addTrueFalse('noglass', [
+				'label' => 'Bez efektu szkła',
+				'instructions' => 'Samo zdjęcie, bez animacji. Włącz przy zdjęciu innym niż laptop.',
+				'ui' => 1,
+				'ui_on_text' => 'Tak',
+				'ui_off_text' => 'Nie',
+			])
 			->addSelect('background', [
 				'label' => 'Kolor tła',
 				'choices' => SectionClasses::backgroundChoices(),
@@ -128,6 +135,7 @@ class Statement extends Block
 			'wide' => (bool) get_field('wide'),
 			'nomt' => (bool) get_field('nomt'),
 			'gap' => (bool) get_field('gap'),
+			'noglass' => (bool) get_field('noglass'),
 			'background' => get_field('background') ?: get_field('default_block_background', 'option') ?: 'none',
 		];
 

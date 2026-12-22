@@ -38,9 +38,17 @@
         </div>
 
         @foreach ($r_timeline as $item)
-          <div data-timeline-item class="__item is-{{ ($item['color'] ?? '') ?: 'yellow' }} relative pl-18 lg:grid lg:grid-cols-2 lg:gap-32 lg:pl-0">
-            <span data-timeline-dot class="__dot absolute top-6 left-0 z-10 flex size-12 items-center justify-center rounded-full font-header text-base font-semibold lg:left-1/2 lg:-translate-x-1/2" aria-hidden="true">
-              {{ str_pad($loop->iteration, 2, '0', STR_PAD_LEFT) }}
+          <div data-timeline-item @class([
+            '__item is-' . (($item['color'] ?? '') ?: 'yellow') . ' relative pl-18 lg:grid lg:grid-cols-2 lg:gap-32 lg:pl-0',
+            'is-featured' => !empty($item['featured']),
+          ])>
+            <span data-timeline-dot @class([
+              '__dot absolute top-6 left-0 z-10 flex size-12 items-center justify-center rounded-full font-header font-semibold lg:left-1/2 lg:-translate-x-1/2',
+              'text-base' => empty($item['featured']),
+              'text-h6' => !empty($item['featured']),
+            ]) aria-hidden="true">
+              {{-- wyróżniony krok trwa dalej, więc zamiast numeru nieskończoność --}}
+              {{ !empty($item['featured']) ? '∞' : str_pad($loop->iteration, 2, '0', STR_PAD_LEFT) }}
             </span>
 
             {{-- karty na zmianę po obu stronach osi, „Odwrotna kolejność” zaczyna od prawej --}}

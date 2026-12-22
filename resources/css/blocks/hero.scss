@@ -5,10 +5,24 @@
 	h1 strong,
 	.h1 strong {
 		font-weight: 600;
-		background: #e4261b;
-		background: linear-gradient(to left, #e4261b 0%, #f49e00 100%);
+		background: var(--brand-orange);
+		background: linear-gradient(90deg, var(--brand-yellow) 0%, var(--brand-orange) 55%, var(--brand-jasmine) 100%);
 		-webkit-background-clip: text;
 		-webkit-text-fill-color: transparent;
+		/* wyróżnienie na kilka słów może się łamać — każda linia dostaje pełny gradient */
+		-webkit-box-decoration-break: clone;
+		box-decoration-break: clone;
+	}
+
+	/* cienka linia nad filarami w tym samym gradiencie co wyróżnienie w H1 */
+	.__pillars::before {
+		content: '';
+		position: absolute;
+		top: 0;
+		left: 0;
+		width: 100%;
+		height: 1px;
+		background: linear-gradient(90deg, var(--brand-yellow) 0%, var(--brand-orange) 25%, rgb(255 255 255 / 0.15) 60%, transparent 100%);
 	}
 
 	.__video-wrapper {

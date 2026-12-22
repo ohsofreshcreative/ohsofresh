@@ -14,6 +14,19 @@
 	])>
 
 	<div class="__wrapper c-main">
+		@if (!empty($filters))
+		<nav id="{{ $filtersAnchor }}" data-gsap-element="btn" class="__filters mb-10 flex scroll-mt-30 flex-wrap gap-3" aria-label="Filtruj realizacje">
+			@foreach ($filters as $filter)
+			<x-button
+				:href="$filter['url']"
+				:variant="$filter['active'] ? 'primary' : 'outline'"
+				:aria-current="$filter['active'] ? 'page' : null">
+				{{ $filter['label'] }}
+			</x-button>
+			@endforeach
+		</nav>
+		@endif
+
 		@if (!empty($items))
 		<div class="__grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
 			@foreach ($items as $item)

@@ -1,0 +1,70 @@
+.b-vision {
+  --surface: var(--bg-dark);
+
+  &.section-dark {
+    --surface: var(--bg);
+  }
+
+  /* panele odwraca klasa order1/order2, globalny flex sekcji nie jest tu potrzebny */
+  &.order-flip {
+    display: block;
+  }
+
+  .__accent {
+    color: var(--color-primary);
+    /* globalna reguła `span` ustawia 400 */
+    font-weight: inherit;
+  }
+
+  .__panel {
+    border: 1px solid rgb(255 255 255 / 0.08);
+    box-shadow: 0 25px 35px rgb(5 11 25 / 0.35);
+    transition: translate 0.4s ease, border-color 0.4s ease;
+
+    &:hover {
+      translate: 0 -4px;
+    }
+  }
+
+  /* ciemne panele, poświata z przeciwnych rogów: misja żółta, wizja pomarańczowa */
+  .__panel {
+    --tone: var(--brand-yellow);
+    --glow: 0 0;
+
+    background: radial-gradient(circle at var(--glow), color-mix(in srgb, var(--tone) 24%, transparent) 0%, transparent 60%), var(--surface);
+
+    &:hover {
+      border-color: color-mix(in srgb, var(--tone) 50%, transparent);
+    }
+
+    &:nth-child(even) {
+      --tone: var(--brand-orange);
+      --glow: 100% 0;
+    }
+  }
+
+  .__num {
+    border: 1px solid color-mix(in srgb, var(--tone) 60%, transparent);
+    background: color-mix(in srgb, var(--tone) 18%, transparent);
+  }
+
+  .__name {
+    color: var(--tone);
+  }
+
+  .__gains {
+    background: var(--surface);
+    border: 1px solid rgb(255 255 255 / 0.08);
+  }
+
+  .__check {
+    background: color-mix(in srgb, var(--color-primary) 22%, transparent);
+    border: 1px solid color-mix(in srgb, var(--color-primary) 55%, transparent);
+    color: var(--color-primary);
+  }
+
+  .__txt > :last-child,
+  .__intro > :last-child {
+    margin-bottom: 0;
+  }
+}

@@ -1,11 +1,34 @@
 .b-reach {
+  /* jak w bloku statement: przyciemnienie tylko w poziomie, mocniejsze pod tekstem */
   .__overlay {
-    background:
-      linear-gradient(
-        90deg,
-        color-mix(in srgb, var(--color-brand-second) 80%, transparent) 0%,
-        transparent 100%
-      ),
-      color-mix(in srgb, var(--color-background-dark) 70%, transparent);
+    background: linear-gradient(90deg, rgb(16 14 42 / 0.96) 0%, rgb(18 14 46 / 0.88) 40%, rgb(22 14 52 / 0.35) 75%, rgb(24 14 54 / 0.15) 100%);
+
+    @media (max-width: 1023px) {
+      background: rgb(18 14 46 / 0.85);
+    }
+  }
+
+  /* delikatne wyróżnienie: fioletowa poświata pod kartą */
+  .__card {
+    box-shadow: 0 30px 80px -20px rgb(76 63 252 / 0.35);
+  }
+
+  /* ramka w gradiencie marki, przechodząca w prawo w delikatną białą */
+  .__card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    padding: 1px;
+    border-radius: inherit;
+    background: linear-gradient(115deg, var(--brand-yellow) 0%, var(--brand-orange) 20%, var(--brand-jasmine) 45%, rgb(255 255 255 / 0.1) 75%);
+    -webkit-mask: linear-gradient(black 0 0) content-box, linear-gradient(black 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(black 0 0) content-box exclude, linear-gradient(black 0 0);
+    pointer-events: none;
+  }
+
+  .__txt > :last-child {
+    margin-bottom: 0;
   }
 }

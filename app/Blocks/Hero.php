@@ -56,6 +56,18 @@ class Hero extends Block
 			])
 			->endGroup()
 
+			/*--- FILARY ---*/
+			->addTab('Filary', ['placement' => 'top'])
+			->addRepeater('r_hero', [
+				'label' => 'Filary pod przyciskami',
+				'layout' => 'table',
+				'max' => 4,
+				'button_label' => 'Dodaj filar',
+			])
+			->addText('header', ['label' => 'Nagłówek'])
+			->addText('note', ['label' => 'Dopisek (kilka słów)'])
+			->endRepeater()
+
 			/*--- USTAWIENIA BLOKU ---*/
 
 			->addTab('Ustawienia bloku', ['placement' => 'top'])
@@ -118,6 +130,7 @@ class Hero extends Block
 	{
 		$fields = [
 			'g_hero' => get_field('g_hero'),
+			'r_hero' => get_field('r_hero'),
 
 			'section_id' => get_field('section_id'),
 			'section_class' => get_field('section_class'),

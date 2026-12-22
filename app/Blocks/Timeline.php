@@ -77,6 +77,13 @@ class Timeline extends Block
 				'ui' => 0,
 				'allow_null' => 0,
 			])
+			->addTrueFalse('featured', [
+				'label' => 'Wyróżniony',
+				'instructions' => 'Ramka i kropka w gradiencie marki.',
+				'ui' => 1,
+				'ui_on_text' => 'Tak',
+				'ui_off_text' => 'Nie',
+			])
 			->endRepeater()
 
 			/*--- USTAWIENIA BLOKU ---*/
