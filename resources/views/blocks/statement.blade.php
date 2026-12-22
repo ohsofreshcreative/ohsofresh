@@ -31,10 +31,10 @@
       @endif
 
       @if (!empty($g_statement['header']))
-        <h2 data-gsap-element="header" class="mt-4 !text-[clamp(34px,4.6vw,68px)] !leading-[1.1] !tracking-[-0.03em] text-white">
+        <h2 data-gsap-element="header" class="mt-4 !text-[clamp(27px,3.7vw,54px)] !leading-[1.1] !tracking-[-0.03em] text-white">
           {{ $g_statement['header'] }}
           @if (!empty($g_statement['header_accent']))
-            <span class="block !font-semibold text-primary">{{ $g_statement['header_accent'] }}</span>
+            <span class="__accent block !font-semibold text-primary">{{ $g_statement['header_accent'] }}</span>
           @endif
         </h2>
       @endif

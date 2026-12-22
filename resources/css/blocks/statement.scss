@@ -7,4 +7,12 @@
       background: rgb(18 14 46 / 0.82);
     }
   }
+
+  /* klasa „accent-sub” w „Dodatkowe klasy CSS”: dopowiedzenie mniejsze od nagłówka (hierarchia),
+     gdy jest osobnym zdaniem, a nie dalszym ciągiem nagłówka */
+  &.accent-sub .__accent {
+    margin-top: 0.35em;
+    font-size: 0.6em;
+    line-height: 1.2;
+  }
 }

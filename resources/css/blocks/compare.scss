@@ -37,6 +37,19 @@
     }
   }
 
+  /* nagłówki kolumn jako etykiety, żeby nie wyglądały jak kolejne punkty */
+  .__head--minus .__label {
+    color: var(--color-secondary-300);
+    background: color-mix(in srgb, var(--color-secondary-400) 10%, transparent);
+    border-color: color-mix(in srgb, var(--color-secondary-400) 35%, transparent);
+  }
+
+  .__head--plus .__label {
+    color: var(--plus);
+    background: color-mix(in srgb, var(--plus) 14%, transparent);
+    border-color: color-mix(in srgb, var(--plus) 45%, transparent);
+  }
+
   .__head--minus,
   .__cell--minus {
     .__mark {

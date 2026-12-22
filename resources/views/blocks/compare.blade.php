@@ -37,15 +37,19 @@
       <div data-compare-table class="__table relative mt-10 md:mt-14">
         {{-- nagłówki kolumn i panel „po” pod wierszami: widoczne od md, na mobile etykieta jest w każdej komórce --}}
         <div data-gsap-element="card" class="__panels absolute inset-0 isolate hidden grid-cols-[minmax(0,3fr)_minmax(0,4fr)_minmax(0,4fr)] md:grid" aria-hidden="true">
-          <div class="__head __head--minus col-start-2 flex h-20 items-center gap-4 px-5 font-header text-lg font-semibold text-white/60 lg:px-8">
-            <svg class="__mark size-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12" /></svg>
-            {{ $labelMinus }}
+          <div class="__head __head--minus col-start-2 flex h-20 items-center px-5 lg:px-8">
+            <span class="__label inline-flex items-center gap-2.5 rounded-full border px-4 py-2 font-header font-semibold">
+              <svg class="__mark size-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12" /></svg>
+              {{ $labelMinus }}
+            </span>
           </div>
 
           <div data-compare-glow class="__panel relative col-start-3 radius">
-            <div class="__head __head--plus relative flex h-20 items-center gap-4 px-5 font-header text-lg font-semibold text-white lg:px-8">
-              <svg class="__mark size-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5" /></svg>
-              {{ $labelPlus }}
+            <div class="__head __head--plus relative flex h-20 items-center px-5 lg:px-8">
+              <span class="__label inline-flex items-center gap-2.5 rounded-full border px-4 py-2 font-header font-semibold">
+                <svg class="__mark size-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5" /></svg>
+                {{ $labelPlus }}
+              </span>
             </div>
           </div>
         </div>
