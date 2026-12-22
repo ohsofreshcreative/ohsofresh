@@ -1,4 +1,11 @@
 .b-intro {
+  /* telefon: nagłówek, opis i przyciski mają się zmieścić na pierwszym ekranie */
+  @media (max-width: 639px) {
+    h1 {
+      font-size: 28px !important;
+    }
+  }
+
   /* układ gradientów jak w bloku banner, w niebiesko-fioletowym odcieniu jak w bloku statement */
   .__overlay {
     background:

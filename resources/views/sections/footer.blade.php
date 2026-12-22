@@ -1,4 +1,4 @@
-<footer class="footer overflow-hidden relative z-10">
+t<footer class="footer overflow-hidden relative z-10">
 
 	<div class="__wrapper relative z-10">
 		<div class="c-main">

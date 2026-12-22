@@ -2,10 +2,17 @@
 	/* mobile: treść jest wyższa niż ekran, więc sekcja rośnie z treścią (zamiast h-screen),
 	   start niżej, żeby H1 nie wchodził pod logo, i większy napis na przyciskach */
 	@media (max-width: 1023px) {
-		--spt: 152px;
+		--spt: 120px;
 		--btns-fontsize: 18px;
 		/* następny blok (usługi) ma „nomt” pod pełnoekranowe hero z desktopu, więc odstęp daje hero */
 		padding-bottom: calc(var(--smt) * 2);
+	}
+
+	/* telefon: nagłówek, opis i przyciski mają się zmieścić na pierwszym ekranie, filary są niżej */
+	@media (max-width: 639px) {
+		h1 {
+			font-size: 32px !important;
+		}
 	}
 
 	/* wygaszenie dołu tylko od lg — na mobile ucinało ostatnie filary */

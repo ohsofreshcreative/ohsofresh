@@ -23,11 +23,12 @@ $statsGrid = match (count($r_intro ?? [])) {
   ])>
 
   @if (!empty($g_intro['image']))
-    <x-picture :image="$g_intro['image']" figureClass="absolute inset-0 z-0 m-0" class="h-full w-full object-cover object-right" />
-    <div class="__overlay pointer-events-none absolute inset-0 z-1" aria-hidden="true"></div>
+    {{-- na mobile zdjęcie tylko u góry (jak w bloku banner), od sm na całe tło --}}
+    <x-picture :image="$g_intro['image']" figureClass="absolute inset-x-0 top-0 z-0 m-0 h-[40svh] sm:inset-0 sm:h-full" class="h-full w-full object-cover object-right" />
+    <div class="__overlay pointer-events-none absolute inset-x-0 top-0 z-1 h-[40svh] sm:inset-0 sm:h-full" aria-hidden="true"></div>
   @endif
 
-  <div class="__wrapper c-main relative z-10 pt-28 pb-16 sm:pt-40 lg:pb-24">
+  <div class="__wrapper c-main relative z-10 pt-16 pb-16 sm:pt-40 lg:pb-24">
     <div class="__content w-full md:w-10/12 lg:w-7/12">
       @if (!empty($g_intro['subheader']))
         <x-eyebrow data-gsap-element="header">{{ $g_intro['subheader'] }}</x-eyebrow>
