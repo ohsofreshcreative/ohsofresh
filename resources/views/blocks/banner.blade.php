@@ -27,7 +27,8 @@
 
 	<div class=" __wrapper c-main relative z-10">
         <div class="__content relative flex flex-col justify-center w-full md:w-10/12 lg:w-6/12 z-20 pt-16 sm:pt-48 pb-48 sm:pb-62">
-			<p data-gsap-element="header" class="text-h6 text-white/20">
+			{{-- w realizacjach nazwa firmy na żółto --}}
+			<p data-gsap-element="header" @class(['text-h6', 'text-brand-yellow' => is_singular('works'), 'text-white/20' => !is_singular('works')])>
 				{{ $g_banner['title'] }}
 			</p>
 			<h1 data-gsap-element="header" class="text-h2 text-white mt-2">
