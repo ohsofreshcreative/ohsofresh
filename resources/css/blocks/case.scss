@@ -46,6 +46,26 @@
     background: var(--bg-dark);
   }
 
+  /* informacja o poufności nad ekranami */
+  .__note {
+    border: 1px solid color-mix(in srgb, var(--brand-yellow) 35%, transparent);
+    background: color-mix(in srgb, var(--brand-yellow) 6%, transparent);
+  }
+
+  .__lock {
+    background: color-mix(in srgb, var(--brand-yellow) 18%, transparent);
+    color: var(--brand-yellow);
+  }
+
+  /* akapit „Efekt:” w treści części: słowo na żółto, opis na biało */
+  .__effect {
+    color: rgb(255 255 255) !important;
+
+    strong {
+      color: var(--brand-yellow) !important;
+    }
+  }
+
   .__txt > :last-child {
     margin-bottom: 0;
   }

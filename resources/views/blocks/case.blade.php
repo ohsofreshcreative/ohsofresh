@@ -49,12 +49,31 @@
 		</div>
 		@endif
 
+		@php
+		$note = $confidential && (!empty($g_case['image']) || !empty($g_case['image2']));
+		@endphp
+
+		@if ($note)
+		<div data-gsap-element="txt" class="__note mt-14 flex w-full flex-col gap-5 radius px-5 py-5 lg:flex-row lg:items-center lg:justify-between lg:px-6">
+			<div class="flex items-center gap-4">
+				<span class="__lock flex size-10 shrink-0 items-center justify-center rounded-full" aria-hidden="true">
+					<svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2" /><path d="M8 11V7a4 4 0 0 1 8 0v4" /></svg>
+				</span>
+				<div>
+					<div class="font-header font-semibold text-white">Chronimy poufność klienta</div>
+					<p class="m-0 text-white/70">Ekrany odwzorowują funkcje systemu. Dane i wygląd zmieniliśmy ze względu na poufność.</p>
+				</div>
+			</div>
+			<x-button :href="$contact_url" variant="underline" class="shrink-0 self-start lg:self-auto">Pokażemy więcej na spotkaniu →</x-button>
+		</div>
+		@endif
+
 		@if (!empty($g_case['image']))
-		<x-picture :image="$g_case['image']" data-gsap-element="img" figureClass="__img m-0 mt-14 overflow-hidden radius-img" class="h-auto w-full object-cover" />
+		<x-picture :image="$g_case['image']" data-gsap-element="img" :figureClass="'__img m-0 overflow-hidden radius-img ' . ($note ? 'mt-6' : 'mt-14')" class="h-auto w-full object-cover" />
 		@endif
 
 		@if (!empty($g_case['image2']))
-		<x-picture :image="$g_case['image2']" data-gsap-element="img" figureClass="__img m-0 mt-14 overflow-hidden radius-img" class="h-auto w-full object-cover" />
+		<x-picture :image="$g_case['image2']" data-gsap-element="img" :figureClass="'__img m-0 overflow-hidden radius-img ' . ($note && empty($g_case['image']) ? 'mt-6' : 'mt-14')" class="h-auto w-full object-cover" />
 		@endif
 	</div>
 </section>

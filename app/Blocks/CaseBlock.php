@@ -147,6 +147,9 @@ class CaseBlock extends Block
 			'g_case' => $case,
 			'header_class' => $header_classes[$case['color'] ?? 'yellow'] ?? 'yellow-stroke',
 			'sections' => $this->sections($case),
+			// w transformacjach cyfrowych ekrany są wizualizacjami (poufność klienta)
+			'confidential' => has_term('transformacja-cyfrowa', 'offer_category', get_the_ID()),
+			'contact_url' => ($contact = get_page_by_path('kontakt')) ? get_permalink($contact) : home_url('/kontakt/'),
 			'section_id' => get_field('section_id'),
 			'section_class' => get_field('section_class'),
 			'flip' => (bool) get_field('flip'),
@@ -196,9 +199,16 @@ class CaseBlock extends Block
 			$body = $parts[$i + 1] ?? '';
 			/* puste akapity z edytora na końcu treści */
 			$body = preg_replace('/(<p>(&nbsp;|\s)*<\/p>\s*)+$/i', '', $body);
-			$sections[] = ['header' => wp_strip_all_tags($parts[$i]), 'text' => $isEmpty($body) ? '' : $body];
+			$sections[] = ['header' => wp_strip_all_tags($parts[$i]), 'text' => $isEmpty($body) ? '' : $this->highlightEffect($body)];
 		}
 
 		return $sections;
+	}
+	/**
+	 * Akapit zaczynający się od „Efekt:” dostaje klasę __effect (wyróżnienie w case.scss).
+	 */
+	private function highlightEffect(string $html): string
+	{
+		return preg_replace('/<p>\s*Efekt:\s*/u', '<p class="__effect"><strong>Efekt:</strong> ', $html);
 	}
 }
