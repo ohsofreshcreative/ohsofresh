@@ -66,7 +66,7 @@ $languageLinks = shortcode_exists('gt-link') ? [
 				@if (!empty($logo['width'])) width="{{ $logo['width'] }}" @endif
 				@if (!empty($logo['height'])) height="{{ $logo['height'] }}" @endif
 				alt="{{ $logo['alt'] ?: $siteName }}"
-				class="w-auto h-12">
+				class="w-auto h-8.5">
 			@else
 			<span class="text-lg font-bold">{{ $siteName }}</span>
 			@endif
