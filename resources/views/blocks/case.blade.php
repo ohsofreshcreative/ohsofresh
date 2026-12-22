@@ -64,7 +64,7 @@
 					<p class="m-0 text-white/70">Ekrany odwzorowują funkcje systemu. Dane i wygląd zmieniliśmy ze względu na poufność.</p>
 				</div>
 			</div>
-			<x-button :href="$contact_url" variant="underline" class="shrink-0 self-start lg:self-auto">Pokażemy więcej na spotkaniu →</x-button>
+			<x-button :href="$contact_url" variant="underline" class="shrink-0 self-start lg:self-auto">Porozmawiajmy o podobnym wdrożeniu →</x-button>
 		</div>
 		@endif
 
