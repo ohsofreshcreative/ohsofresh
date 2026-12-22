@@ -38,7 +38,14 @@
     @if (!empty($r_vision))
       <div class="__panels mt-12 grid grid-cols-1 gap-6 lg:mt-16 lg:grid-cols-2">
         @foreach ($r_vision as $item)
-          <article data-gsap-element="stagger" class="__panel order{{ $loop->iteration }} relative flex flex-col overflow-hidden radius-img p-8 sm:p-10 lg:p-14">
+          <article data-gsap-element="stagger" class="__panel order{{ $loop->iteration }} relative flex flex-col radius-img p-8 sm:p-10 lg:p-14">
+            {{-- zdjęcie na zewnętrznym rogu panelu: pierwszy panel lewy róg, drugi prawy --}}
+            <x-face-ring :image="$item['image'] ?? null" :name="$item['image_name'] ?? null" @class([
+              '__face absolute -top-4 z-10 size-16 lg:-top-8 lg:size-24 2xl:-top-12',
+              '-left-4 lg:-left-8 2xl:-left-12' => $loop->odd,
+              '-right-4 lg:-right-8 2xl:-right-12' => $loop->even,
+            ]) />
+
             <div class="__label relative flex items-center gap-4">
               <span class="__num text-h7 flex size-12 items-center justify-center rounded-full">{{ str_pad($loop->iteration, 2, '0', STR_PAD_LEFT) }}</span>
               @if (!empty($item['label']))

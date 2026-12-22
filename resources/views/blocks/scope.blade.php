@@ -30,9 +30,10 @@
       @php($scope_uid = wp_unique_id('scope-'))
 
       <div data-gsap-element="scope" class="js-scope m-header">
+        {{-- na mobile siatka 2×2, żeby wszystkie zakładki były widoczne; od sm jeden rząd z przewijaniem --}}
         <div class="__nav-scroll overflow-x-auto">
           <div
-            class="__nav flex min-w-max items-center justify-center gap-3 mt-10"
+            class="__nav mt-10 grid grid-cols-2 gap-3 sm:flex sm:min-w-max sm:items-center sm:justify-center"
             role="tablist"
             aria-label="Kategorie usług">
             @foreach ($tabs as $tab)

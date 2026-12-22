@@ -213,6 +213,9 @@
   --gradient-light: linear-gradient(90deg, #F49E00 0%, #E4261B 100%);
   --gradient-s: linear-gradient(90deg, #9E1AAA 0%, #6D00EE 100%);
 
+  /* animate-spin-slow: obracający się napis wokół zdjęcia (x-face-ring) */
+  --animate-spin-slow: spin 18s linear infinite;
+
 }
 
 @utility m-header {

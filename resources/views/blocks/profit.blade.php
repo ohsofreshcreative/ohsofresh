@@ -113,8 +113,12 @@
   @else
     {{-- A: panel wyników z wykresami --}}
     <div class="__wrapper c-main relative z-10">
-      <div class="lg:w-8/12">
-        @include('partials.profit-header')
+      <div class="flex flex-col gap-10 lg:flex-row lg:items-center lg:justify-between">
+        <div class="lg:w-8/12">
+          @include('partials.profit-header')
+        </div>
+
+        <x-face-ring :image="$g_profit['face'] ?? null" :name="$g_profit['face_name'] ?? null" class="relative ml-3 size-16 shrink-0 text-primary lg:mr-8 lg:ml-0 lg:size-24" />
       </div>
 
       @if (!empty($r_profit))

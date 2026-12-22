@@ -53,7 +53,10 @@
 				@endif
 			</div>
 
-			<div data-gsap-element="form" class="">
+			<div data-gsap-element="form" class="relative">
+				{{-- „wiszące” zdjęcie: na mobile nad tytułem, od lg po prawej stronie tytułu --}}
+				<x-face-ring :image="$g_contact_2['face'] ?? null" :name="$g_contact_2['face_name'] ?? null" class="relative mb-8 ml-3 size-16 text-primary lg:absolute lg:-right-12 lg:-top-20 lg:m-0 lg:size-24" />
+
 				<h4 class="!text-primary mb-4">{!! $g_contact_2['title'] !!}</h4>
 				<p class="block pb-8">{!! $g_contact_2['text'] !!}</p>
 				{!! do_shortcode($g_contact_2['shortcode']) !!}

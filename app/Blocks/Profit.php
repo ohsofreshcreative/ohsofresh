@@ -49,6 +49,16 @@ class Profit extends Block
 				'label' => 'Dalsza część nagłówka',
 				'instructions' => 'Wyświetla się cieńszą czcionką.',
 			])
+			->addImage('face', [
+				'label' => 'Zdjęcie obok nagłówka',
+				'instructions' => 'Opcjonalne, tylko w wariancie z wykresami. Kwadratowe zdjęcie twarzy w kółku po prawej stronie nagłówka.',
+				'return_format' => 'array',
+				'preview_size' => 'thumbnail',
+			])
+			->addText('face_name', [
+				'label' => 'Imię i nazwisko wokół zdjęcia',
+				'instructions' => 'Obracający się napis dookoła zdjęcia. Puste pole = bez napisu.',
+			])
 			->endGroup()
 
 			/*--- WYNIKI ---*/

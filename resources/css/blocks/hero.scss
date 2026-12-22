@@ -1,6 +1,16 @@
 .b-hero {
-	-webkit-mask-image: linear-gradient(to top, transparent 5%, black 20%);
-	mask-image: linear-gradient(to top, transparent 5%, black 20%);
+	/* mobile: treść jest wyższa niż ekran, więc sekcja rośnie z treścią (zamiast h-screen),
+	   start niżej, żeby H1 nie wchodził pod logo, i większy napis na przyciskach */
+	@media (max-width: 1023px) {
+		--spt: 152px;
+		--btns-fontsize: 18px;
+	}
+
+	/* wygaszenie dołu tylko od lg — na mobile ucinało ostatnie filary */
+	@media (min-width: 1024px) {
+		-webkit-mask-image: linear-gradient(to top, transparent 5%, black 20%);
+		mask-image: linear-gradient(to top, transparent 5%, black 20%);
+	}
 
 	h1 strong,
 	.h1 strong {

@@ -52,7 +52,7 @@ $languageLinks = shortcode_exists('gt-link') ? [
 
 		<div class="">
 			<a href="/kontakt/" class="block w-full btn btn-primary btn-primary-small">
-				Kontakt
+				Bezpłatna konsultacja
 			</a>
 		</div>
 	</div>
@@ -115,7 +115,7 @@ $languageLinks = shortcode_exists('gt-link') ? [
 
 			<div class="__foot mt-auto flex items-center justify-between gap-6 pt-12" style="--i: 6">
 				<a href="/kontakt/" class="btn btn-primary">
-					Kontakt
+					Bezpłatna konsultacja
 				</a>
 
 				@if ($languageLinks)

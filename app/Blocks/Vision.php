@@ -69,6 +69,16 @@ class Vision extends Block
 				'toolbar' => 'full',
 				'media_upload' => true,
 			])
+			->addImage('image', [
+				'label' => 'Zdjęcie w rogu',
+				'instructions' => 'Opcjonalne. Kwadratowe zdjęcie twarzy w kółku na górnym rogu panelu (pierwszy panel: lewy róg, drugi: prawy).',
+				'return_format' => 'array',
+				'preview_size' => 'thumbnail',
+			])
+			->addText('image_name', [
+				'label' => 'Imię i nazwisko wokół zdjęcia',
+				'instructions' => 'Obracający się napis dookoła zdjęcia. Puste pole = bez napisu.',
+			])
 			->endRepeater()
 
 			/*--- KORZYŚCI ---*/

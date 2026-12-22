@@ -52,6 +52,11 @@
     color: var(--tone);
   }
 
+  /* napis wokół zdjęcia w rogu panelu (x-face-ring) w kolorze panelu */
+  .__face {
+    color: var(--tone);
+  }
+
   .__gains {
     background: var(--surface);
     border: 1px solid rgb(255 255 255 / 0.08);

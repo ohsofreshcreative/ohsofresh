@@ -69,7 +69,10 @@
 			</div>
 
 			@if ($form)
-			<div data-gsap-element="form" class="">
+			<div data-gsap-element="form" class="relative">
+				{{-- „wiszące” zdjęcie: na mobile nad tytułem, od lg po prawej stronie tytułu --}}
+				<x-face-ring :image="$g_octa['face'] ?? null" :name="$g_octa['face_name'] ?? null" class="relative mb-8 ml-3 size-16 text-primary lg:absolute lg:-right-12 lg:-top-20 lg:m-0 lg:size-24" />
+
 				<h4 class="!text-primary mb-4">{!! $g_octa['title'] !!}</h4>
 				{!! do_shortcode($g_octa['shortcode']) !!}
 			</div>

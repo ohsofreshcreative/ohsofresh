@@ -9,7 +9,7 @@
 <section
     data-gsap-anim="section"
     @if(!empty($section_id)) id="{{ $section_id }}" @endif
-    @class([ 'b-hero relative h-screen -spt overflow-visible' ,
+    @class([ 'b-hero relative min-h-svh -spt overflow-visible lg:h-screen' ,
     $sectionClass=> filled($sectionClass),
     $section_class => filled($section_class),
     $background => filled($background) && $background !== 'none',

@@ -47,6 +47,16 @@ class Octa extends Options
 				'label' => 'Kod formularza',
 				'instructions' => 'Wklej kod formularza:  [contact-form-7 id="f12c470" title="Contact form 1"]',
 			])
+			->addImage('face', [
+				'label' => 'Zdjęcie obok formularza',
+				'instructions' => 'Opcjonalne. Kwadratowe zdjęcie twarzy w kółku obok tytułu formularza.',
+				'return_format' => 'array',
+				'preview_size' => 'thumbnail',
+			])
+			->addText('face_name', [
+				'label' => 'Imię i nazwisko wokół zdjęcia',
+				'instructions' => 'Obracający się napis dookoła zdjęcia. Puste pole = bez napisu.',
+			])
 			->endGroup();
 
 		return $octa;

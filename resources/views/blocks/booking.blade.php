@@ -70,7 +70,10 @@
     </div>
 
     @if (!empty($g_booking['shortcode']))
-      <div data-gsap-element="form" class="__form">
+      <div data-gsap-element="form" class="__form relative">
+        {{-- „wiszące” zdjęcie: na mobile nad tytułem, od lg po prawej stronie tytułu --}}
+        <x-face-ring :image="$g_booking['face'] ?? null" :name="$g_booking['face_name'] ?? null" class="relative mb-8 ml-3 size-16 text-primary lg:absolute lg:-right-12 lg:-top-20 lg:m-0 lg:size-24" />
+
         @if (!empty($g_booking['form_title']))
           <h3 class="text-h4 mb-4 !text-primary">{{ $g_booking['form_title'] }}</h3>
         @endif
