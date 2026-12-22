@@ -1564,34 +1564,14 @@
           "color": "var(--brand-body)"
         },
         {
-          "name": "Brand (Second)",
-          "slug": "brand-second",
-          "color": "var(--brand-second)"
-        },
-        {
           "name": "Brand (Yellow)",
           "slug": "brand-yellow",
           "color": "var(--brand-yellow)"
         },
         {
-          "name": "Brand (Orange)",
-          "slug": "brand-orange",
-          "color": "var(--brand-orange)"
-        },
-        {
           "name": "Brand (Jasmine)",
           "slug": "brand-jasmine",
           "color": "var(--brand-jasmine)"
-        },
-        {
-          "name": "Brand (Purple)",
-          "slug": "brand-purple",
-          "color": "var(--brand-purple)"
-        },
-        {
-          "name": "Brand (Dark Purple)",
-          "slug": "brand-dark-purple",
-          "color": "var(--brand-dark-purple)"
         },
         {
           "name": "Primary (Light)",

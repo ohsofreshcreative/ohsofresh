@@ -1983,6 +1983,12 @@ article.post:hover {
 			display: none;
 		}
 
+		/* logo w pierwszym akapicie „Dane kontaktowe” (WYSIWYG w ustawieniach motywu) */
+		.__txt > p:first-child img {
+			width: 200px;
+			height: auto;
+		}
+
 		@media (max-width: 1024px) {
 			grid-template-columns: 1fr 1fr;
 
