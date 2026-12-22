@@ -7,7 +7,7 @@
 <section
   data-gsap-anim="section"
   @if(!empty($section_id)) id="{{ $section_id }}" @endif
-  @class([ 'b-project relative -smt' ,
+  @class([ 'b-project relative mt-0 sm:mt-26' ,
   $sectionClass=> filled($sectionClass),
   $section_class => filled($section_class),
   $background => filled($background) && $background !== 'none',
