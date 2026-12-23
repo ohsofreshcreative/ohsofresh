@@ -34,12 +34,23 @@ class Slider extends Block
                 'label'         => 'Przycisk nagłówka',
                 'return_format' => 'array',
             ])
+            ->addSelect('slider_group', [
+                'label'         => 'Grupa realizacji',
+                'choices'       => [
+                    'auto' => 'Automatycznie (na podstronie realizacji - ta sama grupa)',
+                    'all'  => 'Wszystkie',
+                ] + array_map(fn ($filter) => $filter['label'], Works::FILTERS),
+                'default_value' => 'auto',
+                'ui'            => 0,
+                'allow_null'    => 0,
+                'instructions'  => '„Automatycznie” na podstronie realizacji pokazuje realizacje z tej samej grupy (np. Transformacja cyfrowa), a na pozostałych stronach - wszystkie. Ustawienie nie działa, gdy realizacje są wybrane ręcznie poniżej.',
+            ])
             ->addRelationship('slider_offers', [
                 'label'         => 'Realizacje w sliderze',
                 'post_type'     => ['works'],
                 'filters'       => ['search'],
                 'return_format' => 'object',
-                'instructions'  => 'Wybierz realizacje do wyświetlenia. Jeśli pole jest puste, wyświetlą się automatycznie realizacje nadrzędne. Kolejność jest zgodna z ustawieniem w Realizacje → Kolejność, tak jak w bloku Works.',
+                'instructions'  => 'Wybierz realizacje do wyświetlenia. Jeśli pole jest puste, wyświetlą się automatycznie realizacje nadrzędne z wybranej grupy. Kolejność jest zgodna z ustawieniem w Realizacje → Kolejność, tak jak w bloku Works.',
             ])
 
             ->addTab('Ustawienia bloku', ['placement' => 'top'])
@@ -84,6 +95,15 @@ class Slider extends Block
 
         if (empty($selected)) {
             $query_args['post_parent'] = 0;
+
+            $group_terms = $this->groupTerms(get_field('slider_group') ?: 'auto');
+            if (!empty($group_terms)) {
+                $query_args['tax_query'] = [[
+                    'taxonomy' => 'offer_category',
+                    'field'    => 'slug',
+                    'terms'    => $group_terms,
+                ]];
+            }
         } else {
             $query_args['post__in'] = wp_list_pluck($selected, 'ID');
         }
@@ -127,5 +147,35 @@ class Slider extends Block
         ]);
 
         return $fields;
+    }
+
+    /**
+     * Kategorie realizacji (offer_category) dla wybranej grupy z Works::FILTERS.
+     * „auto” na podstronie realizacji bierze grupy, do których należy bieżąca realizacja.
+     * Pusta tablica = bez filtrowania (wszystkie realizacje).
+     */
+    private function groupTerms(string $group): array
+    {
+        if (isset(Works::FILTERS[$group])) {
+            return Works::FILTERS[$group]['terms'];
+        }
+
+        if ($group !== 'auto' || get_post_type() !== 'works') {
+            return [];
+        }
+
+        $current = wp_get_object_terms(get_the_ID(), 'offer_category', ['fields' => 'slugs']);
+        if (is_wp_error($current) || empty($current)) {
+            return [];
+        }
+
+        $terms = [];
+        foreach (Works::FILTERS as $filter) {
+            if (array_intersect($filter['terms'], $current)) {
+                $terms = array_merge($terms, $filter['terms']);
+            }
+        }
+
+        return array_values(array_unique($terms));
     }
 }

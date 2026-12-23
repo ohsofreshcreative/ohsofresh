@@ -83,8 +83,9 @@ class Works extends Block
 	/**
 	 * Filtry nad listą: wartość w adresie => etykieta i kategorie realizacji, które obejmuje.
 	 * Filtr pokazuje się tylko wtedy, gdy ma co najmniej jedną opublikowaną realizację.
+	 * Te same grupy wybiera się w bloku Slider - Realizacje.
 	 */
-	private const FILTERS = [
+	public const FILTERS = [
 		'strony-i-ecommerce' => [
 			'label' => 'Strony i e-commerce',
 			'terms' => ['strony-internetowe', 'sklepy-internetowe', 'platformy-b2b'],
