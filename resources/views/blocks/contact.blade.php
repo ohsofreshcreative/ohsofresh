@@ -24,7 +24,7 @@
 		<div class="relative grid grid-cols-1 lg:grid-cols-2 items-start gap-10 z-10">
 			<div class="__content">
 				@if (!empty($g_contact_1['header']))
-				<h2 data-gsap-element="header" class="text-white m-title">{!! $g_contact_1['header'] !!}</h2>
+				<h2 data-gsap-element="header" class="text-h4 max-w-lg text-white m-title">{!! $g_contact_1['header'] !!}</h2>
 				@endif
 
 				@if (!empty($g_contact_3['r_steps']))
@@ -73,8 +73,10 @@
 				{{-- „wiszące” zdjęcie: na mobile nad tytułem, od lg po prawej stronie tytułu --}}
 				<x-face-ring :image="$g_contact_2['face'] ?? null" :name="$g_contact_2['face_name'] ?? null" class="relative mb-8 ml-3 size-16 text-primary lg:absolute lg:-right-12 lg:-top-20 lg:m-0 lg:size-24" />
 
-				<h4 class="!text-primary mb-4">{!! $g_contact_2['title'] !!}</h4>
+				<h4 class="!text-primary mb-6">{!! $g_contact_2['title'] !!}</h4>
+				@if (!empty($g_contact_2['text']))
 				<p class="block pb-8">{!! $g_contact_2['text'] !!}</p>
+				@endif
 				{!! do_shortcode($g_contact_2['shortcode']) !!}
 			</div>
 		</div>
