@@ -40,6 +40,10 @@ class Contact extends Block
 				'preview_size' => 'thumbnail',
 			])
 			->addText('header', ['label' => 'Tytuł'])
+			->addText('call', [
+				'label' => 'Nagłówek nad telefonem i e-mailem',
+				'default_value' => 'Wolisz od razu porozmawiać? Zadzwoń lub napisz.',
+			])
 			->addText('phone', [
 				'label' => 'Numer telefonu',
 			])
@@ -52,21 +56,13 @@ class Contact extends Block
 				'toolbar' => 'full',
 				'media_upload' => true,
 			])
-			->addRepeater('r_contact', [
-				'label' => 'Social media',
-				'layout' => 'table', // 'row', 'block', albo 'table'
-				'min' => 1,
-				'button_label' => 'Dodaj kafelek'
+			->addWysiwyg('company', [
+				'label' => 'Dane rejestrowe',
+				'instructions' => 'Np. NIP i Regon.',
+				'tabs' => 'all',
+				'toolbar' => 'full',
+				'media_upload' => true,
 			])
-			->addImage('image', [
-				'label' => 'Obraz',
-				'return_format' => 'array', // lub 'url', lub 'id'
-				'preview_size' => 'thumbnail',
-			])
-			->addUrl('link', [
-				'label' => 'Link URL',
-			])
-			->endRepeater()
 			->endGroup()
 			/*--- TAB #2 ---*/
 			->addTab('Formularz', ['placement' => 'top'])
@@ -92,6 +88,28 @@ class Contact extends Block
 				'label' => 'Imię i nazwisko wokół zdjęcia',
 				'instructions' => 'Obracający się napis dookoła zdjęcia. Puste pole = bez napisu.',
 			])
+			->endGroup()
+			/*--- TAB #3 ---*/
+			->addTab('Przebieg rozmowy', ['placement' => 'top'])
+			->addGroup('g_contact_3', ['label' => ''])
+			->addText('header', [
+				'label' => 'Nagłówek',
+				'default_value' => 'Jak wygląda rozmowa z nami?',
+			])
+			->addRepeater('r_steps', [
+				'label' => 'Kroki',
+				'instructions' => 'Kolejne etapy, które czekają klienta po wysłaniu formularza. Numeracja dodaje się automatycznie.',
+				'layout' => 'table',
+				'button_label' => 'Dodaj krok',
+			])
+			->addText('header', ['label' => 'Nagłówek'])
+			->addWysiwyg('text', [
+				'label' => 'Treść',
+				'tabs' => 'all',
+				'toolbar' => 'full',
+				'media_upload' => true,
+			])
+			->endRepeater()
 			->endGroup()
 
 			/*--- USTAWIENIA BLOKU ---*/
@@ -151,6 +169,7 @@ class Contact extends Block
 		$fields = [
 			'g_contact_1' => get_field('g_contact_1'),
 			'g_contact_2' => get_field('g_contact_2'),
+			'g_contact_3' => get_field('g_contact_3'),
 
 			'section_id' => get_field('section_id'),
 			'section_class' => get_field('section_class'),

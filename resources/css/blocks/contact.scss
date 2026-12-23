@@ -21,35 +21,38 @@
 		display: flex;
 	}
 
-	.__phone::before {
-		content: url("@images/phone.svg");
-		margin-right: 16px;
-		position: relative;
-		top: 4px;
-		max-width: 40px;
-	}
-
 	.__mail {
 		display: flex;
 	}
 
+	.__phone::before,
 	.__mail::before {
-		content: url('@images/mail.svg');
-		margin-right: 16px;
-		position: relative;
-		top: 4px;
-		max-width: 40px;
+		content: '';
+		flex-shrink: 0;
+		width: 28px;
+		height: 28px;
+		margin-right: 12px;
+		background: url('@images/phone.svg') center / contain no-repeat;
 	}
 
-	.__address {
-		display: flex;
+	.__mail::before {
+		background-image: url('@images/mail.svg');
 	}
 
-	.__address::before {
-		content: url('@images/address.svg');
-		margin-right: 16px;
-		position: relative;
-		top: 4px;
-		max-width: 40px;
+	/* pionowa linia łącząca numery kolejnych kroków rozmowy */
+	.__step:not(:last-child)::before {
+		content: '';
+		position: absolute;
+		top: 28px;
+		bottom: -16px;
+		left: 13.5px;
+		width: 1px;
+		background: rgb(255 255 255 / 0.15);
+	}
+
+	/* WYSIWYG w kroku dokleja <p> z dolnym marginesem; klasy [&>…] psuje wptexturize */
+	.__step .__txt > :last-child,
+	.__company .__col > :last-child {
+		margin-bottom: 0;
 	}
 }

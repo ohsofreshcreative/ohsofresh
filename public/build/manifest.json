@@ -15,7 +15,7 @@
     "src": "editor.deps.json"
   },
   "resources/css/app.css": {
-    "file": "assets/app-3TC54g3C.css",
+    "file": "assets/app-sKAeeOpD.css",
     "name": "app",
     "names": [
       "app.css"
@@ -26,12 +26,11 @@
       "assets/bottom-arrow-35nk7Lsq.svg",
       "assets/pointer-CXQmkUt6.svg",
       "assets/phone-eJUo9g60.svg",
-      "assets/mail-mDkEzfwI.svg",
-      "assets/address-Dcb391X4.svg"
+      "assets/mail-mDkEzfwI.svg"
     ]
   },
   "resources/css/editor.css": {
-    "file": "assets/editor-CkWmbKOz.css",
+    "file": "assets/editor-DVJGtJFg.css",
     "name": "editor",
     "names": [
       "editor.css"
@@ -42,13 +41,8 @@
       "assets/bottom-arrow-35nk7Lsq.svg",
       "assets/pointer-CXQmkUt6.svg",
       "assets/phone-eJUo9g60.svg",
-      "assets/mail-mDkEzfwI.svg",
-      "assets/address-Dcb391X4.svg"
+      "assets/mail-mDkEzfwI.svg"
     ]
-  },
-  "resources/images/address.svg": {
-    "file": "assets/address-Dcb391X4.svg",
-    "src": "resources/images/address.svg"
   },
   "resources/images/bottom-arrow.svg": {
     "file": "assets/bottom-arrow-35nk7Lsq.svg",

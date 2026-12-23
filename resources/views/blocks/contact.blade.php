@@ -21,34 +21,50 @@
 
 	<div class="__wrapper c-main relative z-2 pt-32 pb-32 md:pt-48 md:pb-32">
 
-		<div class="relative grid grid-cols-1 lg:grid-cols-2 items-center gap-10 z-10">
-			<div class="__content flex flex-col justify-between">
-				<h2 data-gsap-element="header" class="text-white m-header">{!! $g_contact_1['header'] !!}</h2>
-				<a data-gsap-element="txt" class="__phone flex items-center !text-white hover:!text-primary-200 !text-xl w-max mt-6" href="tel:{{ $g_contact_1['phone'] }}">{{ $g_contact_1['phone'] }}</a>
-				<a data-gsap-element="txt" class="__mail flex items-center !text-white hover:!text-primary-200 !text-xl w-max mt-4" href="mailto:{{ $g_contact_1['mail'] }}">{{ $g_contact_1['mail'] }}</a>
-				<div data-gsap-element="txt" class="__address text-white mt-4">{!! $g_contact_1['address'] !!}</div>
+		<div class="relative grid grid-cols-1 lg:grid-cols-2 items-start gap-10 z-10">
+			<div class="__content">
+				@if (!empty($g_contact_1['header']))
+				<h2 data-gsap-element="header" class="text-white m-title">{!! $g_contact_1['header'] !!}</h2>
+				@endif
 
-				@if (!empty($g_contact_1['r_contact']))
-				<div class="__socials flex flex-wrap items-center gap-3 mt-10">
-					@foreach ($g_contact_1['r_contact'] as $social)
-						@if (!empty($social['image']) && !empty($social['link']))
-						<a
-							data-gsap-element="stagger"
-							href="{{ $social['link'] }}"
-							target="_blank"
-							rel="noopener noreferrer"
-							class="block rounded-full transition-transform duration-300 hover:scale-110">
-							<img
-								class=""
-								src="{{ $social['image']['url'] }}"
-								@if (!empty($social['image']['width'])) width="{{ $social['image']['width'] }}" @endif
-								@if (!empty($social['image']['height'])) height="{{ $social['image']['height'] }}" @endif
-								alt="{{ $social['image']['alt'] ?: 'Social media' }}"
-								loading="lazy"
-								decoding="async">
-						</a>
+				@if (!empty($g_contact_3['r_steps']))
+				<div class="__steps mt-8">
+					@if (!empty($g_contact_3['header']))
+					<x-eyebrow data-gsap-element="header" class="mb-6">{{ $g_contact_3['header'] }}</x-eyebrow>
+					@endif
+
+					<ol class="grid max-w-lg gap-5">
+						@foreach ($g_contact_3['r_steps'] as $step)
+						<li data-gsap-element="stagger" class="__step relative flex gap-4">
+							<span class="__num relative z-1 flex size-7 shrink-0 items-center justify-center rounded-full border border-primary bg-page text-xs font-semibold text-primary" aria-hidden="true">{{ $loop->iteration }}</span>
+							<div class="pt-0.5 text-sm">
+								@if (!empty($step['header']))
+								<strong class="block text-white">{{ $step['header'] }}</strong>
+								@endif
+								@if (!empty($step['text']))
+								<div class="__txt text-white/60">{!! $step['text'] !!}</div>
+								@endif
+							</div>
+						</li>
+						@endforeach
+					</ol>
+				</div>
+				@endif
+
+				@if (!empty($g_contact_1['phone']) || !empty($g_contact_1['mail']))
+				<div class="__direct mt-10 max-w-lg border-t border-white/15 pt-10">
+					@if (!empty($g_contact_1['call']))
+					<div data-gsap-element="txt" class="mb-5 font-header text-lg font-semibold text-white">{{ $g_contact_1['call'] }}</div>
+					@endif
+
+					<div class="flex flex-wrap gap-x-10 gap-y-4">
+						@if (!empty($g_contact_1['phone']))
+						<a data-gsap-element="txt" class="__phone flex items-center !text-white hover:!text-primary-200 !text-lg w-max" href="tel:{{ $g_contact_1['phone'] }}">{{ $g_contact_1['phone'] }}</a>
 						@endif
-					@endforeach
+						@if (!empty($g_contact_1['mail']))
+						<a data-gsap-element="txt" class="__mail flex items-center !text-white hover:!text-primary-200 !text-lg w-max" href="mailto:{{ $g_contact_1['mail'] }}">{{ $g_contact_1['mail'] }}</a>
+						@endif
+					</div>
 				</div>
 				@endif
 			</div>
@@ -62,6 +78,34 @@
 				{!! do_shortcode($g_contact_2['shortcode']) !!}
 			</div>
 		</div>
+
+		@if (!empty($g_contact_1['address']) || !empty($g_contact_1['company']))
+		<div class="__company relative z-10 mt-20 border-t border-white/15 pt-12 lg:mt-28">
+			<div class="grid grid-cols-1 gap-8 text-white sm:grid-cols-2 lg:grid-cols-3 lg:items-center lg:gap-0">
+				@php($companyLogo = $logo_footer ?: $logo)
+				@if (!empty($companyLogo['url']))
+				<div data-gsap-element="stagger" class="sm:col-span-2 lg:col-span-1 lg:pr-10">
+					<img
+						class="h-12 w-auto"
+						src="{{ $companyLogo['url'] }}"
+						@if (!empty($companyLogo['width'])) width="{{ $companyLogo['width'] }}" @endif
+						@if (!empty($companyLogo['height'])) height="{{ $companyLogo['height'] }}" @endif
+						alt="{{ $companyLogo['alt'] ?: get_bloginfo('name') }}"
+						loading="lazy"
+						decoding="async">
+				</div>
+				@endif
+
+				@if (!empty($g_contact_1['address']))
+				<div data-gsap-element="stagger" class="__col lg:border-l lg:border-white/15 lg:pl-10">{!! $g_contact_1['address'] !!}</div>
+				@endif
+
+				@if (!empty($g_contact_1['company']))
+				<div data-gsap-element="stagger" class="__col sm:border-l sm:border-white/15 sm:pl-8 lg:pl-10">{!! $g_contact_1['company'] !!}</div>
+				@endif
+			</div>
+		</div>
+		@endif
 	</div>
 
 </section>

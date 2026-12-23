@@ -11,7 +11,7 @@
 	<div class="acf-preview__content">
 		@include('partials.block-preview-intro', ['preview' => [
 			'header' => $g_contact_1['header'] ?? null,
-			'lines' => [$g_contact_1['phone'] ?? null, $g_contact_1['mail'] ?? null, $g_contact_1['address'] ?? null],
+			'lines' => [$g_contact_1['phone'] ?? null, $g_contact_1['mail'] ?? null, $g_contact_1['address'] ?? null, $g_contact_1['company'] ?? null],
 			'image' => $g_contact_1['image'] ?? null,
 			'flip' => $flip ?? false,
 		]])
@@ -19,5 +19,11 @@
 			'header' => $g_contact_2['title'] ?? null,
 			'text' => $g_contact_2['text'] ?? null,
 		]])
+		@if (!empty($g_contact_3['r_steps']))
+		@include('partials.block-preview-intro', ['preview' => [
+			'header' => $g_contact_3['header'] ?? null,
+			'lines' => collect($g_contact_3['r_steps'])->pluck('header')->filter()->values()->all(),
+		]])
+		@endif
 	</div>
 </div>
