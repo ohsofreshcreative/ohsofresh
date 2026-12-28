@@ -21,10 +21,12 @@
 		}
 	}
 
-	/* wygaszenie dołu tylko od lg — na mobile ucinało ostatnie filary */
+	/* wygaszenie dołu tylko od lg i tylko na tle — maska na całej sekcji chowała filary na niskich ekranach */
 	@media (min-width: 1024px) {
-		-webkit-mask-image: linear-gradient(to top, transparent 5%, black 20%);
-		mask-image: linear-gradient(to top, transparent 5%, black 20%);
+		.__video-wrapper {
+			-webkit-mask-image: linear-gradient(to top, transparent 5%, black 20%);
+			mask-image: linear-gradient(to top, transparent 5%, black 20%);
+		}
 	}
 
 	h1 strong,
