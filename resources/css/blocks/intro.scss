@@ -19,6 +19,13 @@
     font-weight: inherit;
   }
 
+  /* klasa „accent-sub” w „Dodatkowe klasy CSS”: dopowiedzenie mniejsze od nagłówka, jak w bloku statement */
+  &.accent-sub .__accent {
+    margin-top: 0.35em;
+    font-size: 0.6em;
+    line-height: 1.2;
+  }
+
   /* pionowy separator między statystykami */
   .__stat::before {
     content: '';
