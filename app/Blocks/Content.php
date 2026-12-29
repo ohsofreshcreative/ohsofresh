@@ -115,6 +115,7 @@ public $supports = [
 					'section-brand' => 'Marki',
 					'section-gradient' => 'Gradient',
 					'section-dark' => 'Ciemne',
+					'section-bgsoft' => 'Ciemne, jaśniejszy odcień',
 				],
 				'default_value' => 'none',
 				'ui' => 0, // Ulepszony interfejs

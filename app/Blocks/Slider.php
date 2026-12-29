@@ -73,6 +73,7 @@ class Slider extends Block
                     'section-brand'     => 'Marki',
                     'section-gradient'  => 'Gradient',
                     'section-dark'      => 'Ciemne (czerwone)',
+                    'section-bgsoft'    => 'Ciemne, jaśniejszy odcień',
                 ],
                 'default_value' => 'none',
                 'ui' => 0,

@@ -94,6 +94,7 @@
   --bg-light: rgb(var(--s-100));
   --bg-brand: #151923;
   --bg-dark: #0f1219;
+  --bg-soft: #12161e;
 
   /* kolory marki przeniesione z motywu OLD */
   --brand-body: #151923;

@@ -112,6 +112,7 @@ class Faq extends Block
 					'section-brand' => 'Marki',
 					'section-gradient' => 'Gradient',
 					'section-dark' => 'Ciemne',
+					'section-bgsoft' => 'Ciemne, jaśniejszy odcień',
 				],
 				'default_value' => 'none',
 				'ui' => 0,

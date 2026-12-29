@@ -371,7 +371,8 @@ body {
 	}
 }
 
-.section-dark {
+.section-dark,
+.section-bgsoft {
 	background: #0f1219;
 	padding: var(--smt) 0;
 
@@ -404,6 +405,11 @@ body {
 	a:hover {
 		color: var(--color-primary-300);
 	}
+}
+
+/* tło pośrednie: jaśniejsze od .section-dark, ciemniejsze od tła strony */
+.section-bgsoft {
+	background: var(--bg-soft);
 }
 
 .section-bgdark {

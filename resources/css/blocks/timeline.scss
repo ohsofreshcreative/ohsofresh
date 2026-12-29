@@ -7,6 +7,10 @@
     --ring: var(--bg-dark);
   }
 
+  &.section-bgsoft {
+    --ring: var(--bg-soft);
+  }
+
   /* strony kart odwraca widok, globalny flex nie jest tu potrzebny */
   &.order-flip {
     display: block;

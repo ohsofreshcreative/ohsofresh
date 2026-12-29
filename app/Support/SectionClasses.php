@@ -19,6 +19,7 @@ class SectionClasses
 			'section-secondary' => 'Drugorzędne',
 			'section-gradient' => 'Gradient',
 			'section-dark' => 'Ciemne',
+			'section-bgsoft' => 'Ciemne, jaśniejszy odcień',
 		];
 	}
 
