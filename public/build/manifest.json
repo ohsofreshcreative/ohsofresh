@@ -15,7 +15,7 @@
     "src": "editor.deps.json"
   },
   "resources/css/app.css": {
-    "file": "assets/app-BfwptVKf.css",
+    "file": "assets/app-VjSJkNEU.css",
     "name": "app",
     "names": [
       "app.css"
@@ -30,7 +30,7 @@
     ]
   },
   "resources/css/editor.css": {
-    "file": "assets/editor-AdNb6KkI.css",
+    "file": "assets/editor-Ch_x1UY-.css",
     "name": "editor",
     "names": [
       "editor.css"
@@ -61,7 +61,7 @@
     "src": "resources/images/pointer.svg"
   },
   "resources/js/app.js": {
-    "file": "assets/app-DtcPKb9t.js",
+    "file": "assets/app-CXhUcwhe.js",
     "name": "app",
     "src": "resources/js/app.js",
     "isEntry": true,
@@ -80,6 +80,7 @@
       "resources/js/blocks/timeline.js",
       "resources/js/blocks/compare.js",
       "resources/js/blocks/content.js",
+      "resources/js/blocks/case.js",
       "resources/js/blocks/pillars.js"
     ]
   },
@@ -87,6 +88,12 @@
     "file": "assets/calc-CoNlmVLa.js",
     "name": "calc",
     "src": "resources/js/blocks/calc.js",
+    "isDynamicEntry": true
+  },
+  "resources/js/blocks/case.js": {
+    "file": "assets/case-DWkH_kK8.js",
+    "name": "case",
+    "src": "resources/js/blocks/case.js",
     "isDynamicEntry": true
   },
   "resources/js/blocks/catalogues.js": {

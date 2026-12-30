@@ -50,7 +50,7 @@
 		@endif
 
 		@php
-		$note = $confidential && (!empty($g_case['image']) || !empty($g_case['image2']));
+		$note = $confidential && (!empty($scroll) || !empty($g_case['image']) || !empty($g_case['image2']));
 		@endphp
 
 		@if ($note)
@@ -65,6 +65,53 @@
 				</div>
 			</div>
 			<x-button :href="$contact_url" variant="underline" class="shrink-0 self-start lg:self-auto">Umów bezpłatną konsultację →</x-button>
+		</div>
+		@endif
+
+		@if (!empty($scroll))
+		{{-- animacja: strona przewija się w przeglądarce i równolegle w telefonie --}}
+		<div data-case-scroll data-gsap-element="img" @class(['__scroll relative overflow-hidden radius-img px-[5%] pt-[5%] pb-20 md:pb-[7%]', $note ? 'mt-6' : 'mt-14'])>
+			<div @class(['__browser relative overflow-hidden rounded-lg md:rounded-2xl', 'md:w-[88%]' => !empty($scroll_mobile)])>
+				<div class="__bar flex h-6 items-center gap-1.5 px-3 md:h-11 md:gap-2 md:px-5" aria-hidden="true">
+					<span class="__dot size-1.5 rounded-full md:size-3"></span>
+					<span class="__dot size-1.5 rounded-full md:size-3"></span>
+					<span class="__dot size-1.5 rounded-full md:size-3"></span>
+				</div>
+				<div data-case-view class="__view relative aspect-[16/10] overflow-hidden">
+					<img
+						data-case-page
+						src="{{ $scroll['url'] }}"
+						width="{{ $scroll['width'] }}"
+						height="{{ $scroll['height'] }}"
+						alt="{{ $scroll['alt'] ?: 'Strona główna – ' . get_the_title() }}"
+						loading="lazy"
+						decoding="async"
+						class="block h-auto w-full max-w-none">
+					<span data-case-thumb class="__thumb absolute top-0 right-1 h-[10%] w-1 rounded-full md:w-1.5" aria-hidden="true"></span>
+				</div>
+			</div>
+
+			@if (!empty($scroll_mobile))
+			<div class="__phone absolute right-[5%] bottom-10 w-[25%] md:bottom-[5%] md:w-[19%]">
+				<div data-case-view class="__view relative aspect-[390/844] overflow-hidden">
+					<img
+						data-case-page
+						src="{{ $scroll_mobile['url'] }}"
+						width="{{ $scroll_mobile['width'] }}"
+						height="{{ $scroll_mobile['height'] }}"
+						alt="{{ $scroll_mobile['alt'] ?: 'Wersja mobilna – ' . get_the_title() }}"
+						loading="lazy"
+						decoding="async"
+						class="block h-auto w-full max-w-none">
+				</div>
+				<span class="__island absolute left-1/2 -translate-x-1/2 rounded-full" aria-hidden="true"></span>
+			</div>
+			@endif
+
+			<button type="button" data-case-toggle hidden class="__toggle absolute bottom-5 left-[5%] size-11 cursor-pointer place-items-center rounded-full text-white" aria-label="Zatrzymaj animację">
+				<svg class="__pause size-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="5" y="4" width="5" height="16" rx="1" /><rect x="14" y="4" width="5" height="16" rx="1" /></svg>
+				<svg class="__play size-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z" /></svg>
+			</button>
 		</div>
 		@endif
 

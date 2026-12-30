@@ -156,10 +156,6 @@ class Works extends Block
 
 		foreach ($query->posts as $post) {
 			$thumb_id = get_post_thumbnail_id($post->ID);
-			$terms = get_the_terms($post->ID, 'offer_category');
-			$categories = !is_wp_error($terms) && !empty($terms)
-				? array_filter($terms, fn ($term) => $term->slug !== 'wszystkie')
-				: [];
 			$image = $thumb_id ? wp_get_attachment_image_src($thumb_id, 'large') : false;
 
 			$items[] = [
@@ -169,7 +165,6 @@ class Works extends Block
 				'image_width' => $image ? $image[1] : null,
 				'image_height' => $image ? $image[2] : null,
 				'image_alt' => $thumb_id ? get_post_meta($thumb_id, '_wp_attachment_image_alt', true) : '',
-				'categories' => wp_list_pluck($categories, 'name'),
 			];
 		}
 

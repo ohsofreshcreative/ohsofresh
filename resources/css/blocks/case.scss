@@ -69,4 +69,84 @@
   .__txt > :last-child {
     margin-bottom: 0;
   }
+
+  /* przewijana strona: scena z poświatą, okno przeglądarki i telefon */
+  .__scroll {
+    background:
+      radial-gradient(60% 80% at 8% 0%, color-mix(in srgb, var(--brand-yellow) 38%, transparent), transparent 70%),
+      radial-gradient(60% 90% at 100% 20%, color-mix(in srgb, var(--brand-purple) 55%, transparent), transparent 70%),
+      radial-gradient(70% 80% at 60% 110%, color-mix(in srgb, var(--brand-second) 45%, transparent), transparent 70%),
+      var(--brand-body);
+  }
+
+  .__browser {
+    background: rgb(255 255 255);
+    box-shadow: 0 40px 80px rgb(5 11 25 / 0.55);
+  }
+
+  .__dot {
+    background: var(--brand-yellow);
+
+    &:nth-child(2) {
+      background: var(--brand-orange);
+    }
+
+    &:nth-child(3) {
+      background: var(--brand-purple);
+    }
+  }
+
+  .__thumb {
+    background: rgb(120 120 130 / 0.6);
+  }
+
+  /* promienie w % szerokości, żeby telefon skalował się razem ze sceną */
+  .__phone {
+    padding: 0.8%;
+    border-radius: 17% / 8%;
+    background: #0a0a0c;
+    box-shadow:
+      0 0 0 1px #8b8b90,
+      0 30px 60px rgb(5 11 25 / 0.6);
+
+    .__view {
+      border-radius: 14.5% / 6.7%;
+    }
+  }
+
+  .__island {
+    top: 2.6%;
+    width: 29%;
+    height: 3.6%;
+    background: #000;
+  }
+
+  .__toggle {
+    border: 1px solid rgb(255 255 255 / 0.4);
+    background: rgb(15 18 25 / 0.5);
+
+    &:not([hidden]) {
+      display: grid;
+    }
+
+    .__play,
+    &.is-paused .__pause {
+      display: none;
+    }
+
+    &.is-paused .__play {
+      display: block;
+    }
+  }
+
+  /* bez animacji stronę można przewinąć samodzielnie */
+  @media (prefers-reduced-motion: reduce) {
+    .__view {
+      overflow-y: auto;
+    }
+
+    .__thumb {
+      display: none;
+    }
+  }
 }

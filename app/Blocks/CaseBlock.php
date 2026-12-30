@@ -75,6 +75,18 @@ class CaseBlock extends Block
 				'ui' => 0,
 				'allow_null' => 0,
 			])
+			->addImage('scroll', [
+				'label' => 'Przewijana strona – komputer',
+				'instructions' => 'Zrzut całej strony głównej od góry do stopki (WebP lub JPG, szerokość ok. 1600 px, wysokość do 16000 px). Pokaże się jako animacja nad obrazami.',
+				'return_format' => 'array',
+				'preview_size' => 'thumbnail',
+			])
+			->addImage('scroll_mobile', [
+				'label' => 'Przewijana strona – telefon',
+				'instructions' => 'Opcjonalny zrzut całej wersji mobilnej (szerokość ok. 460 px). Działa razem z wersją na komputer.',
+				'return_format' => 'array',
+				'preview_size' => 'thumbnail',
+			])
 			->addImage('image', [
 				'label' => 'Obraz',
 				'return_format' => 'array',
@@ -147,6 +159,8 @@ class CaseBlock extends Block
 			'g_case' => $case,
 			'header_class' => $header_classes[$case['color'] ?? 'yellow'] ?? 'yellow-stroke',
 			'sections' => $this->sections($case),
+			'scroll' => $this->fullImage($case['scroll'] ?? null),
+			'scroll_mobile' => $this->fullImage($case['scroll_mobile'] ?? null),
 			// w transformacjach cyfrowych ekrany są wizualizacjami (poufność klienta)
 			'confidential' => has_term('transformacja-cyfrowa', 'offer_category', get_the_ID()),
 			'contact_url' => ($contact = get_page_by_path('kontakt')) ? get_permalink($contact) : home_url('/kontakt/'),
@@ -168,6 +182,22 @@ class CaseBlock extends Block
 
 		return $fields;
 	}
+
+	/**
+	 * Oryginalny plik obrazu. WordPress zmniejsza zdjęcia wyższe niż 2560 px,
+	 * więc długi zrzut strony w wersji „-scaled” byłby nieczytelny.
+	 */
+	private function fullImage($image): ?array
+	{
+		if (empty($image['ID']) || empty($image['url'])) {
+			return null;
+		}
+
+		$image['url'] = wp_get_original_image_url($image['ID']) ?: $image['url'];
+
+		return $image;
+	}
+
 	/**
 	 * Treść jako lista części [header, text] do kolumn „Wyzwanie” / „Rozwiązanie”.
 	 * Osobne pola header1/text1, header2/text2 mają pierwszeństwo; w przeciwnym razie
