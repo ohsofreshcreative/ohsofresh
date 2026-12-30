@@ -91,21 +91,26 @@ add_action('manage_works_posts_custom_column', function ($column, $post_id) {
 	}
 
 	$url = wp_nonce_url(admin_url('admin-post.php?action=toggle_works_pinned&post=' . $post_id), 'toggle_works_pinned_' . $post_id);
-	printf(
-		'<a href="%s" class="button button-small%s">%s</a>',
-		esc_url($url),
-		$pinned ? ' button-primary' : '',
-		$pinned ? 'Odepnij' : 'Przypnij'
-	);
+	echo '<div class="works-pinned">';
 
 	if ($pinned) {
 		printf(
-			' <input type="number" class="works-pinned-position" min="1" max="999" step="1" value="%1$d" data-saved="%1$d" data-id="%2$d" data-nonce="%3$s" aria-label="Kolejność przypiętej realizacji" style="width: 60px;"> <span class="works-pinned-status" role="status"></span>',
+			'<input type="number" class="works-pinned-position" min="1" max="999" step="1" value="%1$d" data-saved="%1$d" data-id="%2$d" data-nonce="%3$s" aria-label="Kolejność przypiętej realizacji" title="Kolejność">',
 			$pinned,
 			$post_id,
 			esc_attr(wp_create_nonce('works_pinned_position_' . $post_id))
 		);
 	}
+
+	printf(
+		'<a href="%s" class="works-pinned-toggle%s"><span class="dashicons dashicons-%s" aria-hidden="true"></span>%s</a>',
+		esc_url($url),
+		$pinned ? ' is-pinned' : '',
+		$pinned ? 'no-alt' : 'admin-post',
+		$pinned ? 'Odepnij' : 'Przypnij'
+	);
+
+	echo '<span class="works-pinned-status" role="status"></span></div>';
 }, 10, 2);
 
 add_action('admin_post_toggle_works_pinned', function () {
@@ -157,6 +162,29 @@ add_action('admin_enqueue_scripts', function () {
 	if (get_current_screen()?->id !== 'edit-works') {
 		return;
 	}
+
+	wp_add_inline_style('common', <<<'CSS'
+.column-works_pinned { width: 170px; }
+.works-pinned { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
+.works-pinned .works-pinned-position {
+  width: 36px; height: 28px; min-height: 28px; margin: 0; padding: 0;
+  border: 1px solid #c3c4c7; border-radius: 6px; background: #fff;
+  font-size: 13px; font-weight: 600; line-height: 26px; text-align: center;
+  appearance: textfield; -moz-appearance: textfield;
+}
+.works-pinned-position::-webkit-inner-spin-button,
+.works-pinned-position::-webkit-outer-spin-button { margin: 0; -webkit-appearance: none; }
+.works-pinned-toggle {
+  display: inline-flex; align-items: center; gap: 4px; height: 28px;
+  color: #646970; font-size: 13px; line-height: 1; text-decoration: none;
+}
+.works-pinned-toggle .dashicons { width: 16px; height: 16px; font-size: 16px; }
+.works-pinned-toggle:hover, .works-pinned-toggle:focus { color: #2271b1; }
+.works-pinned-toggle.is-pinned:hover, .works-pinned-toggle.is-pinned:focus { color: #b32d2e; }
+.works-pinned-status { flex-basis: 100%; color: #646970; font-size: 12px; }
+.works-pinned-status:empty { display: none; }
+CSS
+	);
 
 	wp_enqueue_script('jquery');
 	wp_add_inline_script('jquery', <<<'JS'
