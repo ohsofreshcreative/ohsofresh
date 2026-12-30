@@ -78,6 +78,18 @@
 					<span class="__dot size-1.5 rounded-full md:size-3"></span>
 				</div>
 				<div data-case-view class="__view relative aspect-[16/10] overflow-hidden">
+					@if (!empty($g_case['scroll_video']['url']))
+					<video
+						data-case-video
+						src="{{ $g_case['scroll_video']['url'] }}"
+						poster="{{ $scroll['url'] }}"
+						aria-label="{{ $scroll['alt'] ?: 'Strona główna – ' . get_the_title() }}"
+						muted
+						loop
+						playsinline
+						preload="none"
+						class="block size-full object-cover object-top"></video>
+					@else
 					<img
 						data-case-page
 						src="{{ $scroll['url'] }}"
@@ -88,12 +100,25 @@
 						decoding="async"
 						class="block h-auto w-full max-w-none">
 					<span data-case-thumb class="__thumb absolute top-0 right-1 h-[10%] w-1 rounded-full md:w-1.5" aria-hidden="true"></span>
+					@endif
 				</div>
 			</div>
 
 			@if (!empty($scroll_mobile))
 			<div class="__phone absolute right-[5%] bottom-10 w-[25%] md:bottom-[5%] md:w-[19%]">
 				<div data-case-view class="__view relative aspect-[390/844] overflow-hidden">
+					@if (!empty($g_case['scroll_mobile_video']['url']))
+					<video
+						data-case-video
+						src="{{ $g_case['scroll_mobile_video']['url'] }}"
+						poster="{{ $scroll_mobile['url'] }}"
+						aria-label="{{ $scroll_mobile['alt'] ?: 'Wersja mobilna – ' . get_the_title() }}"
+						muted
+						loop
+						playsinline
+						preload="none"
+						class="block size-full object-cover object-top"></video>
+					@else
 					<img
 						data-case-page
 						src="{{ $scroll_mobile['url'] }}"
@@ -103,6 +128,7 @@
 						loading="lazy"
 						decoding="async"
 						class="block h-auto w-full max-w-none">
+					@endif
 				</div>
 				<span class="__island absolute left-1/2 -translate-x-1/2 rounded-full" aria-hidden="true"></span>
 			</div>

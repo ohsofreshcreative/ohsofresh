@@ -87,6 +87,18 @@ class CaseBlock extends Block
 				'return_format' => 'array',
 				'preview_size' => 'thumbnail',
 			])
+			->addFile('scroll_video', [
+				'label' => 'Przewijana strona – nagranie, komputer',
+				'instructions' => 'Opcjonalne wideo MP4 z żywymi animacjami strony (proporcje 16:10, bez dźwięku). Zastępuje przewijany zrzut, który zostaje obrazem startowym – dodaj też zrzut.',
+				'return_format' => 'array',
+				'mime_types' => 'mp4,webm',
+			])
+			->addFile('scroll_mobile_video', [
+				'label' => 'Przewijana strona – nagranie, telefon',
+				'instructions' => 'Opcjonalne wideo MP4 wersji mobilnej (proporcje 390:844), tej samej długości co wersja na komputer. Dodaj też zrzut.',
+				'return_format' => 'array',
+				'mime_types' => 'mp4,webm',
+			])
 			->addImage('image', [
 				'label' => 'Obraz',
 				'return_format' => 'array',

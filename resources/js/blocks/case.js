@@ -1,5 +1,6 @@
 // Realizacja: zrzut całej strony przewija się powoli i jednostajnie od góry do stopki.
-// Komputer, telefon i pasek przewijania mają wspólną oś czasu.
+// Komputer, telefon i pasek przewijania mają wspólną oś czasu. Zamiast zrzutu może być
+// nagranie strony z jej własnymi animacjami.
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 const SCREEN_TIME = 4500; // czas przewinięcia o wysokość jednego ekranu
@@ -28,10 +29,9 @@ const imageReady = (image) => (image.complete
     image.addEventListener('error', resolve, { once: true });
   }));
 
-const init = async (stage) => {
+const animatePages = async (stage) => {
   const pages = Array.from(stage.querySelectorAll('[data-case-page]'));
   const thumb = stage.querySelector('[data-case-thumb]');
-  const toggle = stage.querySelector('[data-case-toggle]');
 
   await Promise.all(pages.map(imageReady));
 
@@ -43,7 +43,7 @@ const init = async (stage) => {
     return page.offsetHeight ? 1 - view.offsetHeight / page.offsetHeight : 0;
   });
 
-  if (!(hidden[0] > 0)) return;
+  if (!(hidden[0] > 0)) return [];
 
   const screens = hidden[0] / (1 - hidden[0]);
   const travel = screens * SCREEN_TIME;
@@ -57,12 +57,32 @@ const init = async (stage) => {
   // Uchwyt ma 10% wysokości okna, więc pełna droga to 900% jego własnej wysokości.
   if (thumb) animations.push(thumb.animate(buildKeyframes(900, travel, total), timing));
 
+  return animations;
+};
+
+// Telefon dogania komputer, gdy jedno z nagrań wczytuje się wolniej.
+const syncVideos = ([main, ...others]) => main?.addEventListener('timeupdate', () => {
+  others.forEach((video) => {
+    if (Math.abs(video.currentTime - main.currentTime) > 0.5) video.currentTime = main.currentTime;
+  });
+});
+
+const init = async (stage) => {
+  const toggle = stage.querySelector('[data-case-toggle]');
+  const videos = Array.from(stage.querySelectorAll('[data-case-video]'));
+  const players = [...videos, ...await animatePages(stage)];
+
+  if (!players.length) return;
+
+  syncVideos(videos);
+
   let visible = false;
   let paused = false;
 
-  const update = () => animations.forEach((animation) => {
-    if (visible && !paused) animation.play();
-    else animation.pause();
+  // play() wideo zwraca obietnicę, odrzucaną m.in. przy szybkiej pauzie
+  const update = () => players.forEach((player) => {
+    if (visible && !paused) player.play()?.catch(() => {});
+    else player.pause();
   });
 
   update();

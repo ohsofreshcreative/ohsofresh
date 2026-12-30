@@ -15,7 +15,7 @@
     "src": "editor.deps.json"
   },
   "resources/css/app.css": {
-    "file": "assets/app-VjSJkNEU.css",
+    "file": "assets/app-DmfHeFbb.css",
     "name": "app",
     "names": [
       "app.css"
@@ -30,7 +30,7 @@
     ]
   },
   "resources/css/editor.css": {
-    "file": "assets/editor-Ch_x1UY-.css",
+    "file": "assets/editor-BIxQUWVH.css",
     "name": "editor",
     "names": [
       "editor.css"
@@ -61,7 +61,7 @@
     "src": "resources/images/pointer.svg"
   },
   "resources/js/app.js": {
-    "file": "assets/app-CXhUcwhe.js",
+    "file": "assets/app-CFhh8VrZ.js",
     "name": "app",
     "src": "resources/js/app.js",
     "isEntry": true,
@@ -91,7 +91,7 @@
     "isDynamicEntry": true
   },
   "resources/js/blocks/case.js": {
-    "file": "assets/case-DWkH_kK8.js",
+    "file": "assets/case-DcP0i5p8.js",
     "name": "case",
     "src": "resources/js/blocks/case.js",
     "isDynamicEntry": true
