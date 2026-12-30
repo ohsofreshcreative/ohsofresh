@@ -23,13 +23,100 @@ add_action('init', function () {
 		],
 		'public'        => true,
 		'hierarchical'  => true,
-		'has_archive'   => true,
+		// listą realizacji jest zwykła strona o adresie /realizacje/ (blok Works)
+		'has_archive'   => false,
 		'menu_icon'     => 'dashicons-cart',
 		'menu_position' => 20,
 		'supports'      => ['title', 'editor', 'thumbnail', 'excerpt', 'page-attributes'],
 		'show_in_rest'  => true,
 		'rewrite'       => ['slug' => 'realizacje', 'with_front' => false],
 	]);
+
+	// bez tej reguły /realizacje/page/2/ byłoby szukane jako realizacja o adresie „page”
+	add_rewrite_rule('^realizacje/page/([0-9]+)/?$', 'index.php?pagename=realizacje&paged=$matches[1]', 'top');
+});
+
+/*--- Przekierowanie starego adresu listy realizacji ---*/
+
+add_action('template_redirect', function () {
+	// dopóki strona ma stary adres, nie ma 404 i nic nie przekierowujemy
+	if (! is_404()) {
+		return;
+	}
+
+	$uri = wp_unslash($_SERVER['REQUEST_URI'] ?? '');
+	if (preg_match('#^/realizacje1(?=[/?]|$)/?(.*)$#', $uri, $matches)) {
+		wp_safe_redirect(home_url('/realizacje/' . $matches[1]), 301);
+		exit;
+	}
+}, 1);
+
+/*--- Przypięte realizacje ---*/
+
+const WORKS_PINNED_META = '_works_pinned';
+
+// Przypięte zawsze przed resztą, wewnątrz obu grup obowiązuje Realizacje → Kolejność.
+add_filter('posts_orderby', function ($orderby, $query) {
+	$requested = $query->get('orderby');
+	if ($query->get('post_type') !== 'works' || ! is_array($requested) || ! isset($requested['menu_order'])) {
+		return $orderby;
+	}
+
+	global $wpdb;
+	$pinned = $wpdb->prepare(
+		"EXISTS (SELECT 1 FROM {$wpdb->postmeta} pinned WHERE pinned.post_id = {$wpdb->posts}.ID AND pinned.meta_key = %s AND pinned.meta_value = '1') DESC",
+		WORKS_PINNED_META
+	);
+
+	return $orderby ? "{$pinned}, {$orderby}" : $pinned;
+}, 10, 2);
+
+add_filter('manage_works_posts_columns', function ($columns) {
+	$columns['works_pinned'] = 'Przypięte';
+
+	return $columns;
+});
+
+add_action('manage_works_posts_custom_column', function ($column, $post_id) {
+	if ($column !== 'works_pinned') {
+		return;
+	}
+
+	$pinned = (bool) get_post_meta($post_id, WORKS_PINNED_META, true);
+
+	if (! current_user_can('edit_others_posts') || ! current_user_can('edit_post', $post_id)) {
+		echo $pinned ? 'Przypięta' : '—';
+		return;
+	}
+
+	$url = wp_nonce_url(admin_url('admin-post.php?action=toggle_works_pinned&post=' . $post_id), 'toggle_works_pinned_' . $post_id);
+	printf(
+		'<a href="%s" class="button button-small%s">%s</a>',
+		esc_url($url),
+		$pinned ? ' button-primary' : '',
+		$pinned ? 'Odepnij' : 'Przypnij'
+	);
+}, 10, 2);
+
+add_action('admin_post_toggle_works_pinned', function () {
+	$post_id = absint($_GET['post'] ?? 0);
+	check_admin_referer('toggle_works_pinned_' . $post_id);
+
+	if (get_post_type($post_id) !== 'works' || ! current_user_can('edit_others_posts') || ! current_user_can('edit_post', $post_id)) {
+		wp_die('Nie masz uprawnień do przypinania realizacji.', '', ['response' => 403]);
+	}
+
+	if (get_post_meta($post_id, WORKS_PINNED_META, true)) {
+		delete_post_meta($post_id, WORKS_PINNED_META);
+	} else {
+		update_post_meta($post_id, WORKS_PINNED_META, '1');
+	}
+
+	// slidery są na wielu stronach, a zmiana samego meta nie czyści cache LiteSpeed
+	do_action('litespeed_purge_all');
+
+	wp_safe_redirect(wp_get_referer() ?: admin_url('edit.php?post_type=works'));
+	exit;
 });
 
 /*--- Kolejność realizacji ---*/
@@ -41,11 +128,12 @@ add_action('admin_menu', function () {
 			'post_status' => 'publish',
 			'posts_per_page' => -1,
 			'orderby' => ['menu_order' => 'ASC', 'date' => 'DESC', 'ID' => 'DESC'],
+			'suppress_filters' => false, // przypięte na górze, tak jak na stronie
 		]);
 		?>
 		<div class="wrap">
 			<h1>Kolejność realizacji</h1>
-			<p>Przeciągnij opublikowane realizacje za uchwyt, a następnie zapisz kolejność. Blok Works wyświetli je w takim samym porządku.</p>
+			<p>Przeciągnij opublikowane realizacje za uchwyt, a następnie zapisz kolejność. Blok Works wyświetli je w takim samym porządku. Przypięte realizacje są zawsze przed pozostałymi.</p>
 			<?php if (isset($_GET['saved'])) : ?>
 				<div class="notice notice-success is-dismissible"><p>Kolejność została zapisana.</p></div>
 			<?php endif; ?>
@@ -58,6 +146,10 @@ add_action('admin_menu', function () {
 						<li class="card" style="display: flex; align-items: center; gap: 8px; max-width: 400px; min-width: 0; margin-top: 6px; padding: 8px 12px;" data-id="<?php echo esc_attr($item->ID); ?>">
 							<span class="works-order-handle dashicons dashicons-menu" aria-hidden="true" style="cursor: grab;"></span>
 							<strong><?php echo esc_html($item->post_title ?: '(bez tytułu)'); ?></strong>
+							<?php if (get_post_meta($item->ID, WORKS_PINNED_META, true)) : ?>
+								<span class="dashicons dashicons-admin-post" title="Przypięta" aria-hidden="true"></span>
+								<span class="screen-reader-text">Przypięta</span>
+							<?php endif; ?>
 						</li>
 					<?php endforeach; ?>
 				</ul>
@@ -130,15 +222,7 @@ add_action('admin_post_save_works_order', function () {
 });
 
 add_action('pre_get_posts', function ($query) {
-	if (! $query->is_main_query()) {
-		return;
-	}
-
-	if (is_admin()) {
-		if ($query->get('post_type') !== 'works' || $query->get('orderby')) {
-			return;
-		}
-	} elseif (! $query->is_post_type_archive('works')) {
+	if (! is_admin() || ! $query->is_main_query() || $query->get('post_type') !== 'works' || $query->get('orderby')) {
 		return;
 	}
 
