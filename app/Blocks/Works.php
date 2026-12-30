@@ -175,6 +175,8 @@ class Works extends Block
 				'type' => 'array',
 				'prev_text' => '‹',
 				'next_text' => '›',
+				// kolejna strona otwiera się od razu na liście, nie na górze podstrony
+				'add_fragment' => '#' . self::FILTER_ANCHOR,
 			])
 			: [];
 

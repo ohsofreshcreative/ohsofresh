@@ -13,9 +13,9 @@
 	$background => filled($background) && $background !== 'none',
 	])>
 
-	<div class="__wrapper c-main">
+	<div id="{{ $filtersAnchor }}" class="__wrapper c-main scroll-mt-30">
 		@if (!empty($filters))
-		<nav id="{{ $filtersAnchor }}" data-gsap-element="btn" class="__filters mb-10 flex scroll-mt-30 flex-wrap gap-3" aria-label="Filtruj realizacje">
+		<nav data-gsap-element="btn" class="__filters mb-10 flex flex-wrap gap-3" aria-label="Filtruj realizacje">
 			@foreach ($filters as $filter)
 			<x-button
 				:href="$filter['url']"
