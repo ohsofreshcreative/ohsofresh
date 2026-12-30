@@ -53,9 +53,10 @@ add_action('template_redirect', function () {
 
 /*--- Przypięte realizacje ---*/
 
+// wartość to numer pozycji (1, 2, 3...), brak wartości = nieprzypięta
 const WORKS_PINNED_META = '_works_pinned';
 
-// Przypięte zawsze przed resztą, wewnątrz obu grup obowiązuje Realizacje → Kolejność.
+// Najpierw przypięte według numeru, potem reszta. Przy równych numerach decyduje Realizacje → Kolejność.
 add_filter('posts_orderby', function ($orderby, $query) {
 	$requested = $query->get('orderby');
 	if ($query->get('post_type') !== 'works' || ! is_array($requested) || ! isset($requested['menu_order'])) {
@@ -64,7 +65,7 @@ add_filter('posts_orderby', function ($orderby, $query) {
 
 	global $wpdb;
 	$pinned = $wpdb->prepare(
-		"EXISTS (SELECT 1 FROM {$wpdb->postmeta} pinned WHERE pinned.post_id = {$wpdb->posts}.ID AND pinned.meta_key = %s AND pinned.meta_value = '1') DESC",
+		"COALESCE((SELECT MIN(CAST(pinned.meta_value AS UNSIGNED)) FROM {$wpdb->postmeta} pinned WHERE pinned.post_id = {$wpdb->posts}.ID AND pinned.meta_key = %s), 999999) ASC",
 		WORKS_PINNED_META
 	);
 
@@ -82,10 +83,10 @@ add_action('manage_works_posts_custom_column', function ($column, $post_id) {
 		return;
 	}
 
-	$pinned = (bool) get_post_meta($post_id, WORKS_PINNED_META, true);
+	$pinned = (int) get_post_meta($post_id, WORKS_PINNED_META, true);
 
 	if (! current_user_can('edit_others_posts') || ! current_user_can('edit_post', $post_id)) {
-		echo $pinned ? 'Przypięta' : '—';
+		echo $pinned ? esc_html('Przypięta: ' . $pinned) : '—';
 		return;
 	}
 
@@ -96,6 +97,15 @@ add_action('manage_works_posts_custom_column', function ($column, $post_id) {
 		$pinned ? ' button-primary' : '',
 		$pinned ? 'Odepnij' : 'Przypnij'
 	);
+
+	if ($pinned) {
+		printf(
+			' <input type="number" class="works-pinned-position" min="1" max="999" step="1" value="%1$d" data-saved="%1$d" data-id="%2$d" data-nonce="%3$s" aria-label="Kolejność przypiętej realizacji" style="width: 60px;"> <span class="works-pinned-status" role="status"></span>',
+			$pinned,
+			$post_id,
+			esc_attr(wp_create_nonce('works_pinned_position_' . $post_id))
+		);
+	}
 }, 10, 2);
 
 add_action('admin_post_toggle_works_pinned', function () {
@@ -109,7 +119,13 @@ add_action('admin_post_toggle_works_pinned', function () {
 	if (get_post_meta($post_id, WORKS_PINNED_META, true)) {
 		delete_post_meta($post_id, WORKS_PINNED_META);
 	} else {
-		update_post_meta($post_id, WORKS_PINNED_META, '1');
+		// nowo przypięta trafia na koniec przypiętych
+		global $wpdb;
+		$last = (int) $wpdb->get_var($wpdb->prepare(
+			"SELECT MAX(CAST(meta_value AS UNSIGNED)) FROM {$wpdb->postmeta} WHERE meta_key = %s",
+			WORKS_PINNED_META
+		));
+		update_post_meta($post_id, WORKS_PINNED_META, min($last + 1, 999));
 	}
 
 	// slidery są na wielu stronach, a zmiana samego meta nie czyści cache LiteSpeed
@@ -117,6 +133,73 @@ add_action('admin_post_toggle_works_pinned', function () {
 
 	wp_safe_redirect(wp_get_referer() ?: admin_url('edit.php?post_type=works'));
 	exit;
+});
+
+add_action('wp_ajax_works_pinned_position', function () {
+	$post_id = absint($_POST['post'] ?? 0);
+	check_ajax_referer('works_pinned_position_' . $post_id);
+
+	if (get_post_type($post_id) !== 'works' || ! current_user_can('edit_others_posts') || ! current_user_can('edit_post', $post_id)) {
+		wp_send_json_error(null, 403);
+	}
+
+	$position = absint($_POST['position'] ?? 0);
+	if ($position < 1 || $position > 999 || ! get_post_meta($post_id, WORKS_PINNED_META, true)) {
+		wp_send_json_error(null, 400);
+	}
+
+	update_post_meta($post_id, WORKS_PINNED_META, $position);
+	do_action('litespeed_purge_all');
+	wp_send_json_success();
+});
+
+add_action('admin_enqueue_scripts', function () {
+	if (get_current_screen()?->id !== 'edit-works') {
+		return;
+	}
+
+	wp_enqueue_script('jquery');
+	wp_add_inline_script('jquery', <<<'JS'
+jQuery(function ($) {
+  $(document).on('keydown', '.works-pinned-position', function (event) {
+    // Enter zapisuje numer zamiast wysyłać formularz całej listy
+    if (event.key === 'Enter') {
+      event.preventDefault();
+      this.blur();
+    }
+  });
+
+  $(document).on('change', '.works-pinned-position', function () {
+    const input = this;
+    const status = $(input).siblings('.works-pinned-status');
+
+    if (!input.value || !input.checkValidity()) {
+      input.value = input.dataset.saved;
+      status.text('Wpisz liczbę od 1 do 999');
+      return;
+    }
+
+    const position = input.value;
+    input.disabled = true;
+    status.text('Zapisuję…');
+    $.post(window.ajaxurl, {
+      action: 'works_pinned_position',
+      post: input.dataset.id,
+      position,
+      _ajax_nonce: input.dataset.nonce,
+    }).done(() => {
+      input.dataset.saved = position;
+      status.text('Zapisano');
+    }).fail(() => {
+      input.value = input.dataset.saved;
+      status.text('Nie udało się zapisać');
+    }).always(() => {
+      input.disabled = false;
+    });
+  });
+});
+JS
+	);
 });
 
 /*--- Kolejność realizacji ---*/
@@ -133,7 +216,7 @@ add_action('admin_menu', function () {
 		?>
 		<div class="wrap">
 			<h1>Kolejność realizacji</h1>
-			<p>Przeciągnij opublikowane realizacje za uchwyt, a następnie zapisz kolejność. Blok Works wyświetli je w takim samym porządku. Przypięte realizacje są zawsze przed pozostałymi.</p>
+			<p>Przeciągnij opublikowane realizacje za uchwyt, a następnie zapisz kolejność. Blok Works wyświetli je w takim samym porządku. Przypięte realizacje są zawsze przed pozostałymi, a ich kolejność ustawisz numerem na liście „Wszystkie realizacje”.</p>
 			<?php if (isset($_GET['saved'])) : ?>
 				<div class="notice notice-success is-dismissible"><p>Kolejność została zapisana.</p></div>
 			<?php endif; ?>
@@ -146,9 +229,8 @@ add_action('admin_menu', function () {
 						<li class="card" style="display: flex; align-items: center; gap: 8px; max-width: 400px; min-width: 0; margin-top: 6px; padding: 8px 12px;" data-id="<?php echo esc_attr($item->ID); ?>">
 							<span class="works-order-handle dashicons dashicons-menu" aria-hidden="true" style="cursor: grab;"></span>
 							<strong><?php echo esc_html($item->post_title ?: '(bez tytułu)'); ?></strong>
-							<?php if (get_post_meta($item->ID, WORKS_PINNED_META, true)) : ?>
-								<span class="dashicons dashicons-admin-post" title="Przypięta" aria-hidden="true"></span>
-								<span class="screen-reader-text">Przypięta</span>
+							<?php if ($pinned = (int) get_post_meta($item->ID, WORKS_PINNED_META, true)) : ?>
+								<span>(przypięta: <?php echo esc_html($pinned); ?>)</span>
 							<?php endif; ?>
 						</li>
 					<?php endforeach; ?>
